@@ -1,9 +1,11 @@
-# Ignore everything by default
+# Ignora tutto di default
 *
 
-# But keep .gitignore itself
+# Mantieni il file .gitignore (serve a definire queste regole)
 !.gitignore
 
-# Keep frontend directory and its contents
+# Mantieni solo la directory frontend e tutti i suoi contenuti
+# Questo garantisce che nel repository vengano tracciati
+# esclusivamente i file del frontend, come richiesto
 !frontend/
 !frontend/**
