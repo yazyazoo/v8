@@ -1,0 +1,15 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap'); /* Importa il font Roboto da Google Fonts */
+
+html, body {
+   font-family: 'Roboto', system-ui, -apple-system, 'Segoe UI', 'Helvetica Neue', Arial; /* Font principale per tutta la pagina */
+   font-size: 13px; /* Dimensione base del testo */
+}
+
+:root {
+   --font-family-base: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; /* Font di fallback -> html, body */
+   --font-size-base: 13px; /* Dimensione font base -> html, body */
+   --channel-font-size: 12px; /* Dimensione font -> .channel-label */
+}
+
+   Nota: evitare duplicati; usa i token definiti sopra.
+

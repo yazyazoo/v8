@@ -1,0 +1,158 @@
+/* layout.css minimal: solo regole effettivamente usate */
+
+/* Contenitore virtualizzato della griglia EPG -> #epg-virtual */
+#epg-virtual {
+  position: relative; /* Serve per posizionare elementi assoluti all'interno */
+  z-index: 0;
+}
+
+/* Pannello diagnostica (header fisso in alto) -> #diag */
+#diag {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: var(--diag-height);
+  z-index: var(--zindex-diag);
+  pointer-events: auto;
+  box-shadow: var(--diag-box-shadow);
+  border-bottom: 1px solid var(--border-bottom-color);
+  -webkit-backdrop-filter: blur(var(--backdrop-blur, 12px)) saturate(var(--backdrop-saturate, 1.2));
+  backdrop-filter: blur(var(--backdrop-blur, 12px)) saturate(var(--backdrop-saturate, 1.2));
+}
+
+/* Contenuto interno del pannello diagnostica */
+#diag-inner {
+  display: flex;
+  gap: var(--gap-size);
+  align-items: center;
+  height: 100%;
+  padding: var(--diag-padding-vertical) var(--diag-padding-horizontal);
+  font-size: var(--diag-font-size);
+}
+
+:root {
+  --timeline-height: 44px;
+  --timeline-row-date: 18px;
+  --timeline-row-hours: 14px;
+  --timeline-row-ticks: 12px;
+  --timeline-bg: rgba(6, 10, 24, 0.9);
+  --timeline-border-color: rgba(255, 255, 255, 0.08);
+  --timeline-text-color: #e2e8f0;
+  --timeline-tick-color: rgba(255, 255, 255, 0.65);
+  --zindex-timeline: 9998;
+}
+
+/* Timeline overlay fissata sotto la diagnostica */
+#timeline-strip {
+  left: var(--channel-label-width);
+  padding-left: calc(var(--channel-label-width));
+  position: fixed;
+  top: var(--diag-height);
+  left: 0;
+  right: 0;
+  height: var(--timeline-height);
+  background: var(--timeline-bg);
+  border-bottom: 1px solid var(--timeline-border-color);
+  z-index: var(--zindex-timeline);
+  overflow: hidden;
+  pointer-events: none;
+  color: var(--timeline-text-color);
+  -webkit-backdrop-filter: blur(var(--backdrop-blur, 12px)) saturate(var(--backdrop-saturate, 1.2));
+  backdrop-filter: blur(var(--backdrop-blur, 12px)) saturate(var(--backdrop-saturate, 1.2));
+  box-shadow: inset 0 -1px 0 rgba(0,0,0,0.35);
+}
+
+#timeline-content {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  pointer-events: none;
+  display: grid;
+  grid-template-rows: var(--timeline-row-date) var(--timeline-row-hours) var(--timeline-row-ticks);
+  will-change: transform;
+}
+
+#timeline-strip .timeline-row {
+  position: relative;
+  overflow: visible;
+  height: 100%;
+}
+
+#timeline-strip .timeline-label {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.9);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.6);
+}
+
+#timeline-strip .timeline-label.timeline-label-date {
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+#timeline-strip .timeline-hour {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+  font-size: 0.74rem;
+  color: rgba(255, 255, 255, 0.85);
+  letter-spacing: 0.02em;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.6);
+}
+
+#timeline-strip .timeline-tick {
+  position: absolute;
+  bottom: 0;
+  width: 1px;
+  background: rgba(255,255,255,0.7);
+  transform: translateX(-0.5px);
+  opacity: 1;
+}
+
+#timeline-strip .timeline-tick.tick-5 { height: 18%; opacity: 0.35; }
+#timeline-strip .timeline-tick.tick-15 { height: 45%; opacity: 0.5; }
+#timeline-strip .timeline-tick.tick-30 { height: 68%; opacity: 0.75; }
+#timeline-strip .timeline-tick.tick-60 { height: 100%; opacity: 0.95; }
+
+/* Contenitore principale della griglia EPG */
+#epg-container {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(var(--diag-height) + var(--timeline-height));
+  bottom: 0;
+  overflow: auto;
+}
+
+/* Card EPG */
+.card {
+  position: absolute;
+  box-sizing: border-box;
+  padding: var(--card-padding);
+  font-size: var(--card-font-size);
+  border-radius: var(--card-border-radius);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.card {
+  height: 58px;
+}
+
+.row {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: var(--row-height);
+}
+

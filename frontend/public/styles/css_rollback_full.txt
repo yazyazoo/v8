@@ -1,0 +1,177 @@
+Rollback CSS minimal:
+
+I file CSS sono stati puliti e ora contengono solo le regole e variabili effettivamente usate dalla griglia EPG. Per ripristinare i valori originali, copia e incolla il contenuto di questo file nei rispettivi file:
+
+--- grid.css ---
+/* grid.css: importa layout/typography/colors separatamente; mantiene solo piccoli override */
+
+/* questo file usa i token da styles/tokens/*.css; nessun :root qui */
+
+#epg-virtual{ position:relative; }
+
+html,body{
+  height:100%;
+  margin:0;
+  padding:0;
+  overflow: hidden; /* unica scrollbar sul container */
+}
+
+/* uso dei colori tramite var da colors.css */
+html,body{ background: var(--bg-color); color: var(--accent-color); }
+
+#diag{ background: var(--panel-bg); -webkit-backdrop-filter: blur(var(--backdrop-blur)) saturate(var(--backdrop-saturate)); backdrop-filter: blur(var(--backdrop-blur)) saturate(var(--backdrop-saturate)); box-shadow: var(--diag-box-shadow); border-bottom: 1px solid var(--border-bottom-color); }
+
+#diag-inner{ color: var(--accent-color); }
+
+.card{ background: var(--card-bg); border: 1px solid var(--card-border-color); }
+.channel-label{ background: var(--channel-label-bg); color: var(--accent-color); }
+
+.card, .channel-label { overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
+
+.row{ height: var(--row-height); }
+
+/* Separatore tra righe della grid
+   Effetto: linea sottile orizzontale che separa visivamente le righe dei canali.
+   Componente destinazione: inserirla dentro #epg-virtual alla y = row*rowHeight (posizionamento tramite transform).
+   Performance: posiziona la linea con translate3d per evitare reflow; usa token --row-border-width (fallback 1px) e --row-border-color (fallback da --border-bottom-color).
+*/
+.row-sep{
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: var(--row-border-width, 1px);
+  background: var(--row-border-color, var(--border-bottom-color));
+  pointer-events: none; /* non interferisce con click/drag */
+  will-change: transform;
+  z-index: 2;
+}
+
+--- layout.css ---
+/* Stili solo layout: nessun colore qui, solo dimensioni/posizioni */
+/* i token risiedono in styles/tokens/variables.css */
+
+#epg-virtual{ position:relative; }
+
+#diag{ position:fixed; left:0; right:0; top:0; height:var(--diag-height); z-index: var(--zindex-diag); pointer-events:auto; box-shadow: var(--diag-box-shadow); border-bottom: 1px solid var(--border-bottom-color); }
+
+#diag-inner{ display:flex; gap:var(--gap-size); align-items:center; height:100%; padding:var(--diag-padding-vertical) var(--diag-padding-horizontal); font-size:var(--diag-font-size); }
+
+#epg-container{ position:absolute; left:0; right:0; top:var(--diag-height); bottom:0; overflow:auto; }
+
+.card{ position:absolute; box-sizing:border-box; padding:var(--card-padding); font-size:var(--card-font-size); border-radius:var(--card-border-radius); overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
+.channel-label{ position:absolute; left:0; top:0; width:var(--channel-label-width); height:var(--row-height); display:flex; align-items:center; padding-left:var(--channel-label-padding-left); font-size:var(--channel-label-font-size); z-index: var(--zindex-channel-label); }
+.row{ position:absolute; left:0; right:0; height:var(--row-height); }
+
+--- Card.css ---
+/* Card.css: stile per le card EPG */
+.card {
+  position: absolute;
+  box-sizing: border-box;
+  padding: var(--card-padding);
+  font-size: var(--card-font-size);
+  border-radius: var(--card-border-radius);
+  background: var(--card-bg);
+  border: none;
+  box-shadow:
+    0 0.2px 0 0 var(--card-border-color),    /* top */
+    0 -0.2px 0 0 var(--card-border-color),   /* bottom */
+    0.2px 0 0 0 var(--card-border-color),    /* right */
+    -0.2px 0 0 0 var(--card-border-color);   /* left */
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+--- colors.css ---
+:root{
+  /* sfondo generale -> body/html */
+  --bg: #0b0b0b;
+  /* pannelli (diag/header) -> #diag */
+  --panelBg: #0f1720;
+  /* testo meno importante -> elementi diagnostici, metadata */
+  --mutedText: #9ca3af;
+  /* accento principale -> titoli, elementi interattivi */
+  --accent: #ef4444;
+  /* sfondo etichetta canale -> .channel-label */
+  --channelLabelBg: #111827;
+}
+:root {
+  /* sfondo generale (alias) -> body/html */
+  --bg-color: #0f1720;
+  /* pannello semi-trasparente -> diag backdrop */
+  --panel-bg: rgba(2,6,23,0.6);
+  /* colore principale testo/icone -> globale */
+  --accent-color: #cbd5e1;
+  /* sfondo card -> .card */
+  --card-bg: #111827;
+  /* colore bordo delle card -> .card (bordi sottili) */
+  --card-border-color: rgba(255,255,255,0.03);
+  /* testo secondario -> metadata, diag */
+  --muted-text: #94a3b8;
+  /* sfondo delle etichette canale -> .channel-label */
+  --channel-label-bg: rgba(255,255,255,0.02);
+  /* colore separatori/bordi sottili -> diag, separators */
+  --border-bottom-color: rgba(255,255,255,0.02);
+}
+
+--- variables.css ---
+:root{
+  /* spazio tra righe -> gap visuale tra canali */
+  --rowGap: 1px;
+  /* padding interno delle card -> .card */
+  --cardPadding: 8px;
+  /* altezza riga -> calcolo Y (renderer) e utilità CSS */
+  --rowHeight: 48px;
+  /* altezza del pannello diagnostica -> #diag */
+  --diagHeight: 32px;
+  /* larghezza etichetta canale -> .channel-label */
+  --channelLabelWidth: 100px;
+}
+:root {
+  /* alias per altezze usate in CSS (kebab-case) */
+  --diag-height: 32px; /* #diag height */
+  --row-height: 48px;  /* .row height */
+  --px-per-min-base: 2; /* scala oraria -> larghezze card */
+  /* alias di compatibilità (usati da CSS più vecchi) */
+  --px-per-min: var(--px-per-min-base);
+
+  /* layout / spaziature */
+  --channel-label-width: 100px; /* .channel-label */
+  --channel-label-padding-left: 8px; /* padding label */
+  --card-padding: 6px; /* padding interno .card */
+  --card-border-radius: 4px; /* raggio bordo .card */
+  --card-font-size: 12px; /* testo nelle card */
+
+  /* token UI/visuali */
+  --backdrop-blur: 6px; /* blur per diag backdrop */
+  --backdrop-saturate: 120%; /* saturazione backdrop */
+  --diag-box-shadow: 0 6px 20px rgba(0,0,0,0.4); /* ombra #diag */
+  --diag-padding-vertical: 6px; /* padding verticale #diag */
+  --diag-padding-horizontal: 12px; /* padding orizzontale #diag */
+  --diag-font-size: 12px; /* font-size #diag */
+  --channel-label-font-size: 13px; /* font .channel-label */
+  --gap-size: 12px; /* gap generico */
+  /* token per z-index */
+  --zindex-channel-label: 5; /* z-index etichetta canale */
+  --zindex-diag: 9999; /* z-index diag/overlay */
+}
+
+--- typography.css ---
+:root{
+  /* font di base -> html, body */
+  --font-family-base: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  --font-size-base: 13px; /* font-base globale */
+  --channel-font-size: 12px; /* font per etichette canale */
+}
+/* Regole di tipografia separate da colori/layout.
+   Nota: evitare duplicati; usa i token definiti sopra.
+*/
+
+html,body{
+  font-family: var(--base-font);
+  font-size: var(--font-size-base);
+  color: var(--accent-color);
+}
+
+#diag-inner{ font-size: var(--font-size-small); }
+

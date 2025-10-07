@@ -1,0 +1,9 @@
+# Ignore everything by default
+*
+
+# But keep .gitignore itself
+!.gitignore
+
+# Keep frontend directory and its contents
+!frontend/
+!frontend/**

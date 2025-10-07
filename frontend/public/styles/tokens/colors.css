@@ -1,0 +1,12 @@
+
+/* colors.css minimal: solo variabili effettivamente usate */
+:root {
+  --bg-color: #0f1720; /* Colore di sfondo principale della pagina -> html, body */
+  --panel-bg: rgba(2,6,23,0.6); /* Sfondo semi-trasparente -> #diag */
+  --accent-color: #cbd5e1; /* Colore principale per testo e icone -> html, body, #diag-inner */
+  --card-bg: #111827; /* Sfondo delle card EPG -> .card */
+  --card-border-color: rgba(197, 196, 201, 0.097); /* Colore bordo delle card EPG -> .card */
+  --muted-text: #94a3b8; /* Colore testo secondario/metadata -> metadata, diag */
+  --channel-label-bg: rgba(255,255,255,0.02); /* Sfondo delle etichette canale -> .channel-label */
+  --border-bottom-color: rgba(255,255,255,0.02); /* Colore dei bordi/separatori sottili -> #diag, .row-sep */
+}

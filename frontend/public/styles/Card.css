@@ -1,0 +1,21 @@
+
+/* Card.css minimal: solo regole effettivamente usate -> .card */
+
+.card {
+  position: absolute; /* Posizionamento nella griglia -> .card */
+  box-sizing: border-box; /* Include padding e bordo nel calcolo -> .card */
+  padding: var(--card-padding); /* Padding interno -> .card */
+  font-size: var(--card-font-size); /* Dimensione testo -> .card */
+  border-radius: var(--card-border-radius); /* Arrotondamento bordo -> .card */
+  background: var(--card-bg); /* Sfondo -> .card */
+  /* Bordo sottile 0.2px con box-shadow per compatibilità cross-browser -> .card */
+  border: none;
+  box-shadow:
+    0 0.5px 0 0 var(--card-border-color),    /* bordo superiore -> .card */
+    0 -0.5px 0 0 var(--card-border-color),   /* bordo inferiore -> .card */
+    0.5px 0 0 0 var(--card-border-color),    /* bordo destro -> .card */
+    -0.5px 0 0 0 var(--card-border-color);   /* bordo sinistro -> .card */
+  overflow: hidden; /* Nasconde overflow testo -> .card */
+  white-space: nowrap; /* Testo su una sola riga -> .card */
+  text-overflow: ellipsis; /* ... se il testo è troppo lungo -> .card */
+}

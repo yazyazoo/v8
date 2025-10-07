@@ -1,0 +1,1634 @@
+{
+  "order": [
+    {
+      "id": "Rai1.it",
+    "theme": "generalista",
+      "rank": 1,
+      "aliases": [
+        "RAI 1",
+        "Rai 1",
+        "RAI Uno",
+        "Rai Uno",
+        "RAI1",
+        "Rai1",
+        "RAIUno",
+        "RaiUno"
+      ],
+      "pin": false,
+      "hidden": false,
+      "logo": ""
+    },
+    {
+      "id": "Rai2.it",
+  "theme": "generalista",
+      "rank": 6,
+      "aliases": [
+        "RAI 2",
+        "Rai 2",
+        "RAI Due",
+        "Rai Due",
+        "RAI2",
+        "Rai2",
+        "RAIDue",
+        "RaiDue"
+      ],
+      "pin": false,
+      "hidden": false,
+      "logo": ""
+    },
+    {
+      "id": "Rai3.it",
+      "genere": "generalista",
+      "rank": 11,
+      "aliases": [
+        "RAI 3",
+        "Rai 3",
+        "RAI Tre",
+        "Rai Tre",
+        "RAI3",
+        "Rai3",
+        "RAITre",
+        "RaiTre"
+      ],
+      "pin": false,
+      "hidden": false,
+      "logo": ""
+    },
+    {
+      "id": "Rete4.it",
+      "genere": "generalista",
+      "rank": 16,
+      "aliases": [
+        "RETE 4",
+        "Rete 4",
+        "RETE Quattro",
+        "Rete Quattro",
+        "RETE4",
+        "Rete4",
+        "RETEQuattro",
+        "ReteQuattro"
+      ],
+      "pin": false,
+      "hidden": false,
+      "logo": ""
+    },
+    {
+      "id": "Canale5.it",
+      "theme": "generalista",
+      "rank": 21,
+      "aliases": [
+        "CANALE 5",
+        "Canale 5",
+        "CANALE Cinque",
+        "Canale Cinque",
+        "CANALE5",
+        "Canale5",
+        "CANALECinque",
+        "CanaleCinque"
+      ],
+      "pin": false,
+      "hidden": false,
+      "logo": ""
+    },
+    {
+      "id": "Italia1.it",
+      "theme": "generalista",
+      "rank": 26,
+      "aliases": [
+        "ITALIA 1",
+        "Italia 1",
+        "ITALIA Uno",
+        "Italia Uno",
+        "ITALIA1",
+        "Italia1",
+        "ITALIAUno",
+        "ItaliaUno"
+      ],
+      "pin": false,
+      "hidden": false,
+      "logo": ""
+    },
+    {
+      "id": "La7.it",
+      "theme": "generalista",
+      "rank": 31,
+      "aliases": [
+        "LA 7",
+        "La 7",
+        "la 7",
+        "LA 7D",
+        "La 7D",
+        "la 7d",
+        "LA Sette",
+        "La Sette",
+        "LA7",
+        "La7",
+        "LA7D",
+        "LASette",
+        "LaSette"
+      ],
+      "pin": false,
+      "hidden": false,
+      "logo": ""
+    },
+    {
+      "id": "Tv8.it",
+      "theme": "generalista",
+      "rank": 36,
+      "aliases": [
+        "TV 8",
+        "Tv 8",
+        "TV Otto",
+        "Tv Otto",
+        "TV8",
+        "Tv8",
+        "TVOtto",
+        "TvOtto"
+      ],
+      "pin": false,
+      "hidden": false,
+      "logo": ""
+    },
+    {
+      "id": "Nove.it",
+      "theme": "generalista",
+      "rank": 41,
+      "aliases": [
+        "NOVE",
+        "Nove"
+      ],
+      "pin": false,
+      "hidden": false,
+      "logo": ""
+    },
+    {
+      "id": "20Mediaset.it",
+      "theme": "intrattenimento",
+      "rank": 46,
+      "aliases": [
+        "20 MEDIASET",
+        "20 Mediaset",
+        "20MEDIASET",
+        "20Mediaset"
+      ],
+      "pin": false,
+      "hidden": false,
+      "logo": ""
+    },
+    {
+      "id": "Rai4.it",
+      "theme": "intrattenimento",
+      "rank": 51,
+      "aliases": [
+        "RAI 4",
+        "Rai 4",
+        "RAI Quattro",
+        "Rai Quattro",
+        "RAI4",
+        "Rai4",
+        "RAIQuattro",
+        "RaiQuattro"
+      ],
+      "pin": false,
+      "hidden": false,
+      "logo": ""
+    },
+    {
+      "id": "Iris.it",
+      "theme": "cinema",
+      "rank": 56,
+      "aliases": [
+        "IRIS",
+        "Iris"
+      ],
+      "pin": false,
+      "hidden": false,
+      "logo": ""
+    },
+    {
+      "id": "Rai5.it",
+      "theme": "cultura",
+      "rank": 61,
+      "aliases": [
+        "RAI 5",
+        "Rai 5",
+        "RAI Cinque",
+        "Rai Cinque",
+        "RAI5",
+        "Rai5",
+        "RAICinque",
+        "RaiCinque"
+      ],
+      "pin": false,
+      "hidden": false,
+      "logo": ""
+    },
+    {
+      "id": "RaiMovie.it",
+      "theme": "cinema",
+      "rank": 66,
+      "aliases": [
+        "RAI MOVIE",
+        "RAI Movie",
+        "Rai Movie",
+        "RAIMOVIE",
+        "RaiMovie"
+      ],
+      "pin": false,
+      "hidden": false,
+      "logo": ""
+    },
+    {
+      "id": "RaiPremium.it",
+      "theme": "intrattenimento",
+      "rank": 71,
+      "aliases": [
+        "RAI PREMIUM",
+        "RAI Premium",
+        "Rai Premium",
+        "RAIPREMIUM",
+        "RaiPremium"
+      ],
+      "pin": false,
+      "hidden": false,
+      "logo": ""
+    },
+    {
+      "id": "Cielo.it",
+      "theme": "generalista",
+      "rank": 76,
+      "aliases": [
+        "CIELO",
+        "Cielo"
+      ],
+      "pin": false,
+      "hidden": false,
+      "logo": ""
+    },
+    {
+      "id": "TwentySeven.it",
+      "theme": "intrattenimento",
+      "rank": 81,
+      "aliases": [
+        "TWENTY SEVEN",
+        "Twenty Seven",
+        "TWENTYSEVEN",
+        "TwentySeven"
+      ],
+      "pin": false,
+      "hidden": false,
+      "logo": ""
+    },
+    {
+      "id": "La7d.it",
+      "theme": "intrattenimento",
+      "rank": 86,
+      "aliases": [
+        "LA 7",
+        "La 7",
+        "la 7",
+        "LA 7 D",
+        "La 7 d",
+        "LA 7D",
+        "La 7D",
+        "la 7d",
+        "LA7",
+        "LA7D",
+        "La7d"
+      ],
+      "pin": false,
+      "hidden": false,
+      "logo": ""
+    },
+    {
+      "id": "LA5.it",
+      "theme": "generalista",
+      "rank": 91,
+      "aliases": [
+        "LA 5",
+        "LA Cinque",
+        "LA5",
+        "LACinque"
+      ],
+      "pin": false,
+      "hidden": false,
+      "logo": ""
+    },
+    {
+      "id": "RealTime.it",
+      "theme": "generalista",
+      "rank": 96,
+      "aliases": [
+        "REAL TIME",
+        "Real Time",
+        "REALTIME",
+        "RealTime"
+      ],
+      "pin": false,
+      "hidden": false,
+      "logo": ""
+    },
+    {
+      "id": "FoodNetwork.it",
+      "theme": "generalista",
+      "rank": 101,
+      "aliases": [
+        "FOOD NETWORK",
+        "Food Network",
+        "FOODNETWORK",
+        "FoodNetwork"
+      ],
+      "pin": false,
+      "hidden": false,
+      "logo": ""
+    },
+    {
+      "id": "Cine34.it",
+      "theme": "cinema",
+      "rank": 106,
+      "aliases": [
+        "CINE 34",
+        "Cine 34",
+        "CINE34",
+        "Cine34"
+      ],
+      "pin": false,
+      "hidden": false,
+      "logo": ""
+    },
+    {
+      "id": "Focus.it",
+      "theme": "cultura",
+      "rank": 111,
+      "aliases": [
+        "FOCUS",
+        "Focus"
+      ],
+      "pin": false,
+      "hidden": false,
+      "logo": ""
+    },
+    {
+      "id": "WarnerTV.it",
+      "theme": "intrattenimento",
+      "rank": 116,
+      "aliases": [
+        "WARNER TV",
+        "Warner TV",
+        "WARNERTV",
+        "WarnerTV"
+      ],
+      "pin": false,
+      "hidden": false,
+      "logo": ""
+    },
+    {
+      "id": "Giallo.it",
+      "theme": "intrattenimento",
+      "rank": 121,
+      "aliases": [
+        "GIALLO",
+        "Giallo"
+      ],
+      "pin": false,
+      "hidden": false,
+      "logo": ""
+    },
+    {
+      "id": "TopCrime.it",
+      "theme": "intrattenimento",
+      "rank": 126,
+      "aliases": [
+        "TOP CRIME",
+        "Top Crime",
+        "TOPCRIME",
+        "TopCrime"
+      ],
+      "pin": false,
+      "hidden": false,
+      "logo": ""
+    },
+    {
+      "id": "Boing.it",
+      "theme": "bambini",
+      "rank": 131,
+      "aliases": [
+        "BOING",
+        "Boing"
+      ],
+      "pin": false,
+      "hidden": false,
+      "logo": ""
+    },
+    {
+      "id": "RaiGulp.it",
+      "theme": "bambini",
+      "rank": 136,
+      "aliases": [
+        "RAI GULP",
+        "RAI Gulp",
+        "Rai Gulp",
+        "RAIGULP",
+        "RaiGulp"
+      ],
+      "pin": false,
+      "hidden": false,
+      "logo": ""
+    },
+    {
+      "id": "RaiYoyo.it",
+      "theme": "bambini",
+      "rank": 141,
+      "aliases": [
+        "RAI YOYO",
+        "RAI Yoyo",
+        "Rai Yoyo",
+        "RAIYOYO",
+        "RaiYoyo"
+      ],
+      "pin": false,
+      "hidden": false,
+      "logo": ""
+    },
+    {
+      "id": "Frisbee.it",
+      "theme": "bambini",
+      "rank": 146,
+      "aliases": [
+        "FRISBEE",
+        "Frisbee"
+      ],
+      "pin": false,
+      "hidden": false,
+      "logo": ""
+    },
+    {
+      "id": "Cartoonito.it",
+      "theme": "bambini",
+      "rank": 151,
+      "aliases": [
+        "CARTOONITO",
+        "Cartoonito"
+      ],
+      "pin": false,
+      "hidden": false,
+      "logo": ""
+    },
+    {
+      "id": "RaiNews24.it",
+      "theme": "news",
+      "rank": 156,
+      "aliases": [
+        "RAI NEWS 24",
+        "RAI News 24",
+        "Rai News 24",
+        "Rai News24",
+        "RaiNews 24",
+        "RAINEWS24",
+        "RaiNews24"
+      ],
+      "pin": false,
+      "hidden": false,
+      "logo": ""
+    },
+    {
+      "id": "Italia2.it",
+      "theme": "intrattenimento",
+      "rank": 161,
+      "aliases": [
+        "ITALIA 2",
+        "Italia 2",
+        "ITALIA Due",
+        "Italia Due",
+        "ITALIA2",
+        "Italia2",
+        "ITALIADue",
+        "ItaliaDue"
+      ],
+      "pin": false,
+      "hidden": false,
+      "logo": ""
+    },
+    {
+      "id": "SkyTG24.it",
+      "theme": "news",
+      "rank": 166,
+      "aliases": [
+        "SKY TG 24",
+        "Sky TG 24",
+        "Sky TG24",
+        "SKYTG24",
+        "SkyTG24"
+      ],
+      "pin": false,
+      "hidden": false,
+      "logo": ""
+    },
+    {
+      "id": "Tgcom.it",
+      "theme": "news",
+      "rank": 171,
+      "aliases": [
+        "TGCOM",
+        "Tgcom"
+      ],
+      "pin": false,
+      "hidden": false,
+      "logo": ""
+    },
+    {
+      "id": "DMAX.it",
+      "theme": "cultura",
+      "rank": 176,
+      "aliases": [
+        "DMAX"
+      ],
+      "pin": false,
+      "hidden": false,
+      "logo": ""
+    },
+    {
+      "id": "RaiStoria.it",
+      "theme": "cultura",
+      "rank": 181,
+      "aliases": [
+        "RAI STORIA",
+        "RAI Storia",
+        "Rai Storia",
+        "RAISTORIA",
+        "RaiStoria"
+      ],
+      "pin": false,
+      "hidden": false,
+      "logo": ""
+    },
+    {
+      "id": "MediasetExtra.it",
+      "theme": "intrattenimento",
+      "rank": 186,
+      "aliases": [
+        "MEDIASET EXTRA",
+        "Mediaset Extra",
+        "MEDIASETEXTRA",
+        "MediasetExtra"
+      ],
+      "pin": false,
+      "hidden": false,
+      "logo": ""
+    },
+    {
+      "id": "RaiScuola.it",
+      "theme": "generalista",
+      "rank": 191,
+      "aliases": [
+        "RAI SCUOLA",
+        "RAI Scuola",
+        "Rai Scuola",
+        "RAISCUOLA",
+        "RaiScuola"
+      ],
+      "pin": false,
+      "hidden": false,
+      "logo": ""
+    },
+    {
+      "id": "RaiSport.it",
+      "theme": "sport",
+      "rank": 196,
+      "aliases": [
+        "RAI SPORT",
+        "RAI Sport",
+        "Rai Sport",
+        "RAISPORT",
+        "RaiSport"
+      ],
+      "pin": false,
+      "hidden": false,
+      "logo": ""
+    },
+    {
+      "id": "SportItalia.it",
+      "theme": "sport",
+      "rank": 201,
+      "aliases": [
+        "SPORT ITALIA",
+        "Sport Italia",
+        "SPORTITALIA",
+        "SportItalia"
+      ],
+      "pin": false,
+      "hidden": false,
+      "logo": ""
+    },
+    {
+      "id": "SuperTennis.it",
+      "theme": "sport",
+      "rank": 206,
+      "aliases": [
+        "SUPER TENNIS",
+        "Super Tennis",
+        "SUPERTENNIS",
+        "SuperTennis"
+      ],
+      "pin": false,
+      "hidden": false,
+      "logo": ""
+    },
+    {
+      "id": "RSILa1.it",
+      "theme": "generalista",
+      "rank": 211,
+      "aliases": [
+        "RSILA 1",
+        "RSILa 1",
+        "RSILA Uno",
+        "RSILa Uno",
+        "RSILA1",
+        "RSILa1",
+        "RSILAUno",
+        "RSILaUno"
+      ],
+      "pin": false,
+      "hidden": false,
+      "logo": ""
+    },
+    {
+      "id": "RSILa2.it",
+      "theme": "generalista",
+      "rank": 216,
+      "aliases": [
+        "RSILA 2",
+        "RSILa 2",
+        "RSILA Due",
+        "RSILa Due",
+        "RSILA2",
+        "RSILa2",
+        "RSILADue",
+        "RSILaDue"
+      ],
+      "pin": false,
+      "hidden": false,
+      "logo": ""
+    },
+    {
+      "id": "SkyUno.it",
+      "theme": "intrattenimento",
+      "rank": 221,
+      "aliases": [
+        "SKY UNO",
+        "Sky Uno",
+        "SKYUNO",
+        "SkyUno"
+      ],
+      "pin": false,
+      "hidden": false,
+      "logo": ""
+    },
+    {
+      "id": "SkyAtlantic.it",
+      "theme": "intrattenimento",
+      "rank": 226,
+      "aliases": [
+        "SKY ATLANTIC",
+        "Sky Atlantic",
+        "SKYATLANTIC",
+        "SkyAtlantic"
+      ],
+      "pin": false,
+      "hidden": false,
+      "logo": ""
+    },
+    {
+      "id": "SkySerie.it",
+      "theme": "intrattenimento",
+      "rank": 231,
+      "aliases": [
+        "SKY SERIE",
+        "Sky Serie",
+        "SKYSERIE",
+        "SkySerie"
+      ],
+      "pin": false,
+      "hidden": false,
+      "logo": ""
+    },
+    {
+      "id": "SkyInvestigation.it",
+      "theme": "intrattenimento",
+      "rank": 236,
+      "aliases": [
+        "SKY INVESTIGATION",
+        "Sky Investigation",
+        "SKYINVESTIGATION",
+        "SkyInvestigation"
+      ],
+      "pin": false,
+      "hidden": false,
+      "logo": ""
+    },
+    {
+      "id": "SkyCrime.it",
+      "theme": "intrattenimento",
+      "rank": 241,
+      "aliases": [
+        "SKY CRIME",
+        "Sky Crime",
+        "SKYCRIME",
+        "SkyCrime"
+      ],
+      "pin": false,
+      "hidden": false,
+      "logo": ""
+    },
+    {
+      "id": "History.it",
+      "theme": "cultura",
+      "rank": 246,
+      "aliases": [
+        "HISTORY",
+        "History"
+      ],
+      "pin": false,
+      "hidden": false,
+      "logo": ""
+    },
+    {
+      "id": "SkyDocumentaries.it",
+      "theme": "cultura",
+      "rank": 251,
+      "aliases": [
+        "SKY DOCUMENTARIES",
+        "Sky Documentaries",
+        "SKYDOCUMENTARIES",
+        "SkyDocumentaries"
+      ],
+      "pin": false,
+      "hidden": false,
+      "logo": ""
+    },
+    {
+      "id": "SkyNature.it",
+      "theme": "cultura",
+      "rank": 256,
+      "aliases": [
+        "SKY NATURE",
+        "Sky Nature",
+        "SKYNATURE",
+        "SkyNature"
+      ],
+      "pin": false,
+      "hidden": false,
+      "logo": ""
+    },
+    {
+      "id": "SkyAdventure.it",
+      "theme": "cultura",
+      "rank": 261,
+      "aliases": [
+        "SKY ADVENTURE",
+        "Sky Adventure",
+        "SKYADVENTURE",
+        "SkyAdventure"
+      ],
+      "pin": false,
+      "hidden": false,
+      "logo": ""
+    },
+    {
+      "id": "SkyArte.it",
+      "theme": "cultura",
+      "rank": 266,
+      "aliases": [
+        "SKY ARTE",
+        "Sky Arte",
+        "SKYARTE",
+        "SkyArte"
+      ],
+      "pin": false,
+      "hidden": false,
+      "logo": ""
+    },
+    {
+      "id": "ComedyCentral.it",
+      "theme": "intrattenimento",
+      "rank": 271,
+      "aliases": [
+        "COMEDY CENTRAL",
+        "Comedy Central",
+        "COMEDYCENTRAL",
+        "ComedyCentral"
+      ],
+      "pin": false,
+      "hidden": false,
+      "logo": ""
+    },
+    {
+      "id": "Mtv.it",
+      "theme": "generalista",
+      "rank": 276,
+      "aliases": [
+        "MTV",
+        "Mtv"
+      ],
+      "pin": false,
+      "hidden": false,
+      "logo": ""
+    },
+    {
+      "id": "SkySport24.it",
+      "theme": "sport",
+      "rank": 281,
+      "aliases": [
+        "SKY SPORT 24",
+        "Sky Sport 24",
+        "Sky Sport24",
+        "SKYSPORT24",
+        "SkySport24"
+      ],
+      "pin": false,
+      "hidden": false,
+      "logo": ""
+    },
+    {
+      "id": "SkySportUno.it",
+      "theme": "sport",
+      "rank": 286,
+      "aliases": [
+        "SKY SPORT UNO",
+        "Sky Sport Uno",
+        "SKYSPORTUNO",
+        "SkySportUno"
+      ],
+      "pin": false,
+      "hidden": false,
+      "logo": ""
+    },
+    {
+      "id": "SkySportCalcio.it",
+      "theme": "sport",
+      "rank": 291,
+      "aliases": [
+        "SKY SPORT CALCIO",
+        "Sky Sport Calcio",
+        "SKYSPORTCALCIO",
+        "SkySportCalcio"
+      ],
+      "pin": false,
+      "hidden": false,
+      "logo": ""
+    },
+    {
+      "id": "SkySportTennis.it",
+      "theme": "sport",
+      "rank": 296,
+      "aliases": [
+        "SKY SPORT TENNIS",
+        "Sky Sport Tennis",
+        "SKYSPORTTENNIS",
+        "SkySportTennis"
+      ],
+      "pin": false,
+      "hidden": false,
+      "logo": ""
+    },
+    {
+      "id": "SkySportArena.it",
+      "theme": "sport",
+      "rank": 301,
+      "aliases": [
+        "SKY SPORT ARENA",
+        "Sky Sport Arena",
+        "SKYSPORTARENA",
+        "SkySportArena"
+      ],
+      "pin": false,
+      "hidden": false,
+      "logo": ""
+    },
+    {
+      "id": "SkySportMax.it",
+      "theme": "sport",
+      "rank": 306,
+      "aliases": [
+        "SKY SPORT MAX",
+        "Sky Sport Max",
+        "SKYSPORTMAX",
+        "SkySportMax"
+      ],
+      "pin": false,
+      "hidden": false,
+      "logo": ""
+    },
+    {
+      "id": "SkySportGolf.it",
+      "theme": "sport",
+      "rank": 311,
+      "aliases": [
+        "SKY SPORT GOLF",
+        "Sky Sport Golf",
+        "SKYSPORTGOLF",
+        "SkySportGolf"
+      ],
+      "pin": false,
+      "hidden": false,
+      "logo": ""
+    },
+    {
+      "id": "SkySportF1.it",
+      "theme": "sport",
+      "rank": 316,
+      "aliases": [
+        "SKY SPORT F 1",
+        "Sky Sport F 1",
+        "SKY SPORT F Uno",
+        "Sky Sport F Uno",
+        "Sky Sport F1",
+        "SKY SPORT FUno",
+        "Sky Sport FUno",
+        "SKYSPORTF1",
+        "SkySportF1"
+      ],
+      "pin": false,
+      "hidden": false,
+      "logo": ""
+    },
+    {
+      "id": "SkySportMotoGP.it",
+      "theme": "sport",
+      "rank": 321,
+      "aliases": [
+        "SKY SPORT MOTO GP",
+        "Sky Sport Moto GP",
+        "SKYSPORTMOTOGP",
+        "SkySportMotoGP"
+      ],
+      "pin": false,
+      "hidden": false,
+      "logo": ""
+    },
+    {
+      "id": "SkySportNBA.it",
+      "theme": "sport",
+      "rank": 326,
+      "aliases": [
+        "SKY SPORT NBA",
+        "Sky Sport NBA",
+        "SKYSPORTNBA",
+        "SkySportNBA"
+      ],
+      "pin": false,
+      "hidden": false,
+      "logo": ""
+    },
+    {
+      "id": "SkySportLegend.it",
+      "theme": "sport",
+      "rank": 331,
+      "aliases": [
+        "Sky Sport Legend",
+        "Sky Sport Legend HD",
+        "Sky Sport Legend (HD)",
+        "SkySport Legend",
+        "SKY SPORT LEGEND",
+        "SKYSPORTLEGEND",
+        "SkySportLegend"
+      ],
+      "pin": false,
+      "hidden": false,
+      "logo": "/ui/public/logos/SkySportLegend.it.png"
+    },
+    {
+      "id": "SkySportMix.it",
+      "theme": "sport",
+      "rank": 336,
+      "aliases": [
+        "Sky Sport Mix",
+        "Sky Sport Mix HD",
+        "Sky Sport Mix (HD)",
+        "SkySport Mix",
+        "SKY SPORT MIX",
+        "SKYSPORTMIX",
+        "SkySportMix"
+      ],
+      "pin": false,
+      "hidden": false,
+      "logo": "/ui/public/logos/SkySportMix.it.png"
+    },
+    {
+      "id": "SkyCalcio1.it",
+      "theme": "sport",
+      "rank": 341,
+      "aliases": [
+        "SKY CALCIO 1",
+        "Sky Calcio 1",
+        "SKY CALCIO Uno",
+        "Sky Calcio Uno",
+        "Sky Calcio1",
+        "SKY CALCIOUno",
+        "Sky CalcioUno",
+        "SKYCALCIO1",
+        "SkyCalcio1"
+      ],
+      "pin": false,
+      "hidden": false,
+      "logo": ""
+    },
+    {
+      "id": "SkyCalcio2.it",
+      "theme": "sport",
+      "rank": 346,
+      "aliases": [
+        "SKY CALCIO 2",
+        "Sky Calcio 2",
+        "SKY CALCIO Due",
+        "Sky Calcio Due",
+        "Sky Calcio2",
+        "SKY CALCIODue",
+        "Sky CalcioDue",
+        "SKYCALCIO2",
+        "SkyCalcio2"
+      ],
+      "pin": false,
+      "hidden": false,
+      "logo": ""
+    },
+    {
+      "id": "SkyCalcio3.it",
+      "theme": "sport",
+      "rank": 351,
+      "aliases": [
+        "SKY CALCIO 3",
+        "Sky Calcio 3",
+        "SKY CALCIO Tre",
+        "Sky Calcio Tre",
+        "Sky Calcio3",
+        "SKY CALCIOTre",
+        "Sky CalcioTre",
+        "SKYCALCIO3",
+        "SkyCalcio3"
+      ],
+      "pin": false,
+      "hidden": false,
+      "logo": ""
+    },
+    {
+      "id": "SkyCalcio4.it",
+      "theme": "sport",
+      "rank": 356,
+      "aliases": [
+        "SKY CALCIO 4",
+        "Sky Calcio 4",
+        "SKY CALCIO Quattro",
+        "Sky Calcio Quattro",
+        "Sky Calcio4",
+        "SKY CALCIOQuattro",
+        "Sky CalcioQuattro",
+        "SKYCALCIO4",
+        "SkyCalcio4"
+      ],
+      "pin": false,
+      "hidden": false,
+      "logo": ""
+    },
+    {
+      "id": "SkyCalcio5.it",
+      "theme": "sport",
+      "rank": 361,
+      "aliases": [
+        "SKY CALCIO 5",
+        "Sky Calcio 5",
+        "SKY CALCIO Cinque",
+        "Sky Calcio Cinque",
+        "Sky Calcio5",
+        "SKY CALCIOCinque",
+        "Sky CalcioCinque",
+        "SKYCALCIO5",
+        "SkyCalcio5"
+      ],
+      "pin": false,
+      "hidden": false,
+      "logo": ""
+    },
+    {
+      "id": "SkyCalcio6.it",
+      "theme": "sport",
+      "rank": 366,
+      "aliases": [
+        "SKY CALCIO 6",
+        "Sky Calcio 6",
+        "SKY CALCIO Sei",
+        "Sky Calcio Sei",
+        "Sky Calcio6",
+        "SKY CALCIOSei",
+        "Sky CalcioSei",
+        "SKYCALCIO6",
+        "SkyCalcio6"
+      ],
+      "pin": false,
+      "hidden": false,
+      "logo": ""
+    },
+    {
+      "id": "SkyCalcio7.it",
+      "theme": "sport",
+      "rank": 371,
+      "aliases": [
+        "SKY CALCIO 7",
+        "Sky Calcio 7",
+        "SKY CALCIO Sette",
+        "Sky Calcio Sette",
+        "Sky Calcio7",
+        "SKY CALCIOSette",
+        "Sky CalcioSette",
+        "SKYCALCIO7",
+        "SkyCalcio7"
+      ],
+      "pin": false,
+      "hidden": false,
+      "logo": ""
+    },
+    {
+      "id": "SkyCalcio8.it",
+      "theme": "sport",
+      "rank": 376,
+      "aliases": [
+        "SKY CALCIO 8",
+        "Sky Calcio 8",
+        "SKY CALCIO Otto",
+        "Sky Calcio Otto",
+        "Sky Calcio8",
+        "SKY CALCIOOtto",
+        "Sky CalcioOtto",
+        "SKYCALCIO8",
+        "SkyCalcio8"
+      ],
+      "pin": false,
+      "hidden": false,
+      "logo": ""
+    },
+    {
+      "id": "SkyCalcio9.it",
+      "theme": "sport",
+      "rank": 381,
+      "aliases": [
+        "SKY CALCIO 9",
+        "Sky Calcio 9",
+        "SKY CALCIO Nove",
+        "Sky Calcio Nove",
+        "Sky Calcio9",
+        "SKY CALCIONove",
+        "Sky CalcioNove",
+        "SKYCALCIO9",
+        "SkyCalcio9"
+      ],
+      "pin": false,
+      "hidden": false,
+      "logo": ""
+    },
+    {
+      "id": "Eurosport1.it",
+      "theme": "sport",
+      "rank": 386,
+      "aliases": [
+        "EUROSPORT 1",
+        "Eurosport 1",
+        "EUROSPORT Uno",
+        "Eurosport Uno",
+        "EUROSPORT1",
+        "Eurosport1",
+        "EUROSPORTUno",
+        "EurosportUno"
+      ],
+      "pin": false,
+      "hidden": false,
+      "logo": ""
+    },
+    {
+      "id": "Eurosport2.it",
+      "theme": "sport",
+      "rank": 391,
+      "aliases": [
+        "EUROSPORT 2",
+        "Eurosport 2",
+        "EUROSPORT Due",
+        "Eurosport Due",
+        "EUROSPORT2",
+        "Eurosport2",
+        "EUROSPORTDue",
+        "EurosportDue"
+      ],
+      "pin": false,
+      "hidden": false,
+      "logo": ""
+    },
+    {
+      "id": "EurosportPlayer.it",
+      "theme": "sport",
+      "rank": 396,
+      "aliases": [
+        "EUROSPORT PLAYER",
+        "Eurosport Player",
+        "EUROSPORTPLAYER",
+        "EurosportPlayer"
+      ],
+      "pin": false,
+      "hidden": false,
+      "logo": ""
+    },
+    {
+      "id": "Dazn1.it",
+      "theme": "sport",
+      "rank": 401,
+      "aliases": [
+        "DAZN 1",
+        "Dazn 1",
+        "DAZN Uno",
+        "Dazn Uno",
+        "DAZN1",
+        "Dazn1",
+        "DAZNUno",
+        "DaznUno"
+      ],
+      "pin": false,
+      "hidden": false,
+      "logo": ""
+    },
+    {
+      "id": "SkyDazn1.it",
+      "theme": "sport",
+      "rank": 406,
+      "aliases": [
+        "SKY DAZN 1",
+        "Sky Dazn 1",
+        "SKY DAZN Uno",
+        "Sky Dazn Uno",
+        "Sky Dazn1",
+        "SKY DAZNUno",
+        "Sky DaznUno",
+        "SKYDAZN1",
+        "SkyDazn1"
+      ],
+      "pin": false,
+      "hidden": false,
+      "logo": ""
+    },
+    {
+      "id": "SkyCinemaUno.it",
+      "theme": "cinema",
+      "rank": 411,
+      "aliases": [
+        "SKY CINEMA UNO",
+        "Sky Cinema Uno",
+        "SKYCINEMAUNO",
+        "SkyCinemaUno"
+      ],
+      "pin": false,
+      "hidden": false,
+      "logo": ""
+    },
+    {
+      "id": "SkyCinemaDue.it",
+      "theme": "cinema",
+      "rank": 416,
+      "aliases": [
+        "SKY CINEMA DUE",
+        "Sky Cinema Due",
+        "SKYCINEMADUE",
+        "SkyCinemaDue"
+      ],
+      "pin": false,
+      "hidden": false,
+      "logo": ""
+    },
+    {
+      "id": "SkyCinemaCollection.it",
+      "theme": "cinema",
+      "rank": 421,
+      "aliases": [
+        "SKY CINEMA COLLECTION",
+        "Sky Cinema Collection",
+        "SKYCINEMACOLLECTION",
+        "SkyCinemaCollection"
+      ],
+      "pin": false,
+      "hidden": false,
+      "logo": ""
+    },
+    {
+      "id": "SkyCinemaFamily.it",
+      "theme": "cinema",
+      "rank": 426,
+      "aliases": [
+        "SKY CINEMA FAMILY",
+        "Sky Cinema Family",
+        "SKYCINEMAFAMILY",
+        "SkyCinemaFamily"
+      ],
+      "pin": false,
+      "hidden": false,
+      "logo": ""
+    },
+    {
+      "id": "SkyCinemaAction.it",
+      "theme": "cinema",
+      "rank": 431,
+      "aliases": [
+        "SKY CINEMA ACTION",
+        "Sky Cinema Action",
+        "SKYCINEMAACTION",
+        "SkyCinemaAction"
+      ],
+      "pin": false,
+      "hidden": false,
+      "logo": ""
+    },
+    {
+      "id": "SkyCinemaSuspense.it",
+      "theme": "cinema",
+      "rank": 436,
+      "aliases": [
+        "SKY CINEMA SUSPENSE",
+        "Sky Cinema Suspense",
+        "SKYCINEMASUSPENSE",
+        "SkyCinemaSuspense"
+      ],
+      "pin": false,
+      "hidden": false,
+      "logo": ""
+    },
+    {
+      "id": "SkyCinemaRomance.it",
+      "theme": "cinema",
+      "rank": 441,
+      "aliases": [
+        "SKY CINEMA ROMANCE",
+        "Sky Cinema Romance",
+        "SKYCINEMAROMANCE",
+        "SkyCinemaRomance"
+      ],
+      "pin": false,
+      "hidden": false,
+      "logo": ""
+    },
+    {
+      "id": "SkyCinemaDrama.it",
+      "theme": "cinema",
+      "rank": 446,
+      "aliases": [
+        "SKY CINEMA DRAMA",
+        "Sky Cinema Drama",
+        "SKYCINEMADRAMA",
+        "SkyCinemaDrama"
+      ],
+      "pin": false,
+      "hidden": false,
+      "logo": ""
+    },
+    {
+      "id": "SkyCinemaComedy.it",
+      "theme": "cinema",
+      "rank": 451,
+      "aliases": [
+        "SKY CINEMA COMEDY",
+        "Sky Cinema Comedy",
+        "SKYCINEMACOMEDY",
+        "SkyCinemaComedy"
+      ],
+      "pin": false,
+      "hidden": false,
+      "logo": ""
+    },
+    {
+      "id": "SkyCinemaUnoPlus24.it",
+      "theme": "cinema",
+      "rank": 456,
+      "aliases": [
+        "SKY CINEMA UNO PLUS 24",
+        "Sky Cinema Uno Plus 24",
+        "Sky Cinema Uno Plus24",
+        "SKYCINEMAUNOPLUS24",
+        "SkyCinemaUnoPlus24"
+      ],
+      "pin": false,
+      "hidden": false,
+      "logo": ""
+    },
+    {
+      "id": "SkyCinemaDuePlus24.it",
+      "theme": "cinema",
+      "rank": 461,
+      "aliases": [
+        "SKY CINEMA DUE PLUS 24",
+        "Sky Cinema Due Plus 24",
+        "Sky Cinema Due Plus24",
+        "SKYCINEMADUEPLUS24",
+        "SkyCinemaDuePlus24"
+      ],
+      "pin": false,
+      "hidden": false,
+      "logo": ""
+    },
+    {
+      "id": "DeAKids.it",
+      "theme": "bambini",
+      "rank": 466,
+      "aliases": [
+        "DE AKIDS",
+        "De AKids",
+        "DEAKIDS",
+        "DeAKids"
+      ],
+      "pin": false,
+      "hidden": false,
+      "logo": ""
+    },
+    {
+      "id": "Nickjr.it",
+      "theme": "bambini",
+      "rank": 471,
+      "aliases": [
+        "NICKJR",
+        "Nickjr"
+      ],
+      "pin": false,
+      "hidden": false,
+      "logo": ""
+    },
+    {
+      "id": "Nickelodeon.it",
+      "theme": "bambini",
+      "rank": 476,
+      "aliases": [
+        "NICKELODEON",
+        "Nickelodeon"
+      ],
+      "pin": false,
+      "hidden": false,
+      "logo": ""
+    },
+    {
+      "id": "CartoonNetwork.it",
+      "theme": "bambini",
+      "rank": 481,
+      "aliases": [
+        "CARTOON NETWORK",
+        "Cartoon Network",
+        "CARTOONNETWORK",
+        "CartoonNetwork"
+      ],
+      "pin": false,
+      "hidden": false,
+      "logo": ""
+    },
+    {
+      "id": "Boomerang.it",
+      "theme": "bambini",
+      "rank": 486,
+      "aliases": [
+        "BOOMERANG",
+        "Boomerang"
+      ],
+      "pin": false,
+      "hidden": false,
+      "logo": ""
+    },
+    {
+      "id": "InterTV.it",
+      "theme": "sport",
+      "rank": 491,
+      "aliases": [
+        "INTER TV",
+        "Inter TV",
+        "INTERTV",
+        "InterTV"
+      ],
+      "pin": false,
+      "hidden": false,
+      "logo": ""
+    },
+    {
+      "id": "MilanChannel.it",
+      "theme": "sport",
+      "rank": 496,
+      "aliases": [
+        "MILAN CHANNEL",
+        "Milan Channel",
+        "MILANCHANNEL",
+        "MilanChannel"
+      ],
+      "pin": false,
+      "hidden": false,
+      "logo": ""
+    },
+    {
+      "id": "PrimaveraTv.it",
+      "theme": "sport",
+      "rank": 501,
+      "aliases": [
+        "PRIMAVERA TV",
+        "Primavera Tv",
+        "PRIMAVERATV",
+        "PrimaveraTv"
+      ],
+      "pin": false,
+      "hidden": false,
+      "logo": ""
+    },
+    {
+      "id": "RadioTvSerieA.it",
+      "theme": "sport",
+      "rank": 506,
+      "aliases": [
+        "RADIO TV SERIE A",
+        "Radio Tv Serie A",
+        "RADIOTVSERIEA",
+        "RadioTvSerieA"
+      ],
+      "pin": false,
+      "hidden": false,
+      "logo": ""
+    },
+    {
+      "id": "Rai4K.it",
+      "theme": "generalista",
+      "rank": 511,
+      "aliases": [
+        "RAI 4 K",
+        "Rai 4 K",
+        "Rai4 K",
+        "RAI4K",
+        "Rai4K"
+      ],
+      "pin": false,
+      "hidden": false,
+      "logo": ""
+    },
+    {
+      "id": "RedBullTV.it",
+      "theme": "sport",
+      "rank": 516,
+      "aliases": [
+        "RED BULL TV",
+        "Red Bull TV",
+        "REDBULLTV",
+        "RedBullTV"
+      ],
+      "pin": false,
+      "hidden": false,
+      "logo": ""
+    },
+    {
+      "id": "SkyMeteo24.it",
+      "theme": "news",
+      "rank": 521,
+      "aliases": [
+        "SKY METEO 24",
+        "Sky Meteo 24",
+        "Sky Meteo24",
+        "SKYMETEO24",
+        "SkyMeteo24"
+      ],
+      "pin": false,
+      "hidden": false,
+      "logo": ""
+    },
+    {
+      "id": "SportItaliaSoloCalcio.it",
+      "theme": "sport",
+      "rank": 526,
+      "aliases": [
+        "SPORT ITALIA SOLO CALCIO",
+        "Sport Italia Solo Calcio",
+        "SPORTITALIASOLOCALCIO",
+        "SportItaliaSoloCalcio"
+      ],
+      "pin": false,
+      "hidden": false,
+      "logo": ""
+    },
+    {
+      "id": "Unbeaten.it",
+      "theme": "sport",
+      "rank": 531,
+      "aliases": [
+        "UNBEATEN",
+        "Unbeaten"
+      ],
+      "pin": false,
+      "hidden": false,
+      "logo": ""
+    }
+  ],
+  "themes": [
+    "generalista",
+    "intrattenimento",
+    "cinema",
+    "cultura",
+    "bambini",
+    "news",
+    "sport"
+  ],
+  "defaults": {
+    "fallback_theme": "altro"
+  }
+}

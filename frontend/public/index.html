@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>EPG Grid - Prototipo</title>
+  <link rel="stylesheet" href="styles/tokens/themes/default.css">
+  <link rel="stylesheet" href="styles/tokens/variables.css">
+  <link rel="stylesheet" href="styles/tokens/typography.css">
+  <link rel="stylesheet" href="styles/layout.css">
+  <link rel="stylesheet" href="styles/grid.css">
+</head>
+<body>
+  <div id="diag" aria-hidden="true">
+    <div id="diag-inner">
+      <span id="diag-total-cards">cards:</span>
+      <span id="diag-total-ch">channels:</span>
+      <span id="diag-total-hours">hours:</span>
+      <span id="diag-visible-cards">visible-cards:</span>
+      <span id="diag-visible-ch">visible-ch:</span>
+      <span id="diag-dom-all">dom-if-all:</span>
+      <span id="diag-dom-real">dom-real:</span>
+    </div>
+  </div>
+  <div id="timeline-strip" aria-hidden="true">
+    <div id="timeline-content">
+      <div class="timeline-row timeline-row-date" data-row="date"></div>
+      <div class="timeline-row timeline-row-hours" data-row="hours"></div>
+      <div class="timeline-row timeline-row-ticks" data-row="ticks"></div>
+    </div>
+  </div>
+  <div id="epg-container">
+    <div id="epg-virtual"></div>
+  </div>
+
+  <script src="scripts/grid.js" defer></script>
+</body>
+</html>
