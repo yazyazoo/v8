@@ -1,0 +1,39 @@
+Riassunto layout pagina - guide-tv-v5
+Data: 2025-10-03
+
+Struttura principale:
+
+Comportamenti e interazioni:
+
+Dati e aggiornamenti:
+
+Note tecniche:
+
+Fine del riassunto.
+
+Riassunto layout pagina - guide-tv-v5
+Data: 2025-10-03
+
+Struttura principale:
+- Sidebar (sinistra): elenco canali. Contiene logo/numero/nome canale. Permette la selezione di un canale e lo scorrimento verticale.
+- Timeline (in alto): intestazione oraria che mostra l'intervallo temporale visibile. La timeline è orizzontale e sincronizzata con la griglia.
+- Area griglia (destra, principale): ogni riga rappresenta un canale; ogni blocco orizzontale rappresenta un programma con inizio/fine posizionati in px calcolati dai timestamp. La griglia supporta scroll orizzontale e zoom orizzontale.
+- Indicatore Now (linea verticale): indica il tempo corrente e si aggiorna con il tempo di sistema.
+- Barra superiore / controlli minori: filtri, ricerca e impostazioni utente (es. toggle di visualizzazione, filtri programmi, opzioni di zoom).
+
+Comportamenti e interazioni:
+- Scroll orizzontale e verticale (virtualizzazione): la UI virtualizza le righe/colonne per prestazioni, caricando solo gli elementi visibili.
+- Hover / Tooltip: passare sopra un programma mostra i dettagli (titolo, durata, metadata) in un tooltip overlay.
+- Click: cliccare su una card apre la pagina dettagliata del programma o avvia il playback.
+- Drag / Select: permette selezioni temporali in alcuni flussi (es. evidenziare un intervallo di tempo per azioni contestuali).
+
+Dati e aggiornamenti:
+- I dati sono caricati da file JSON precomputati (`frontend/public/data/epg_merged.json`, `epg_index.json`).
+- All'avvio l'app convalida l'indice rispetto ai dati sorgente e, in caso di incoerenze rilevanti, può ricostruire o aggiornare l'indice localmente.
+
+Note tecniche:
+- Renderer: l'app è implementata con Qwik/TSX e genera componenti DOM che rappresentano le card dei programmi. La struttura prevede una griglia a righe (canali) e colonne temporali.
+- Posizionamento: l'app calcola posizioni in pixel a partire dai timestamp (ms) -- il mapping px-per-ms è derivato dall'intervallo di zoom e dalla larghezza visibile.
+- Performance: la virtualizzazione delle righe e il precomputing dell'indice sono usati per mantenere le prestazioni con grandi dataset (caricamento lazy, differenziazione tra dati precomputati e runtime).
+
+Fine del riassunto.

@@ -1,0 +1,30 @@
+{
+  // Configurazione Pipeline EPG v7 - Processing e Output Files
+  "output": {
+    // Directory output per i file generati dal pipeline (relativa alla root v7)
+    "outdir": "frontend/public/data",
+    // Nome base per i file generati (il pipeline crea 4 file: .xml, .json, .json.gz, index.json) 
+    "filename": "epg_merged.xml"
+  },
+  // Sorgenti EPG da scaricare e mergeare
+  "urls": [
+    "https://epg-guide.com/test/it_fatshotty_full.gz",  // EPG principale formato XMLTV
+    "http://epg-guide.com/test/it_sky_full.gz"         // EPG Sky integrativo
+  ],
+  // Configurazione rete per il download
+  "network": {
+    // User agent per evitare blocchi anti-bot durante download
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/123.0.0.0 Safari/537.36"
+  },
+  // Configurazione pulizia dati EPG per ottimizzare performance
+  "prune": {
+  "enabled": true,      // Abilita pulizia automatica vecchi/futuri programmi
+  "past_days": 1,      // Mantieni programmi degli ultimi 1 giorno
+  "future_days": 7      // Mantieni programmi dei prossimi 7 giorni
+  },
+  // Comportamenti di processing dei dati
+  "behavior": {
+    "remove_compressed": true,        // Rimuovi file .gz dopo decompressione
+    "dedup_by_display_name": true     // Elimina programmi duplicati per display-name
+  }
+}
