@@ -1,0 +1,70 @@
+#timeline-content .timeline-row {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.tlClip {
+  position: relative;
+  overflow: visible;
+  height: 100%;
+}
+
+.tlOverlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.tlTick {
+  position: absolute;
+  bottom: 0;
+  width: var(--timeline-tick-width, 1px);
+  background: var(--timeline-tick-color-base, rgba(255, 255, 255, 0.55));
+  transform: translateX(-0.5px);
+}
+.tlTick.m5 {
+  height: var(--timeline-tick-height-5, 28%);
+  background: var(--timeline-tick-color-5, rgba(255, 255, 255, 0.45));
+}
+.tlTick.m15 {
+  height: var(--timeline-tick-height-15, 48%);
+  background: var(--timeline-tick-color-15, rgba(255, 255, 255, 0.55));
+}
+.tlTick.m30 {
+  height: var(--timeline-tick-height-30, 65%);
+  background: var(--timeline-tick-color-30, rgba(255, 255, 255, 0.70));
+}
+.tlTick.h {
+  height: var(--timeline-tick-height-60, 100%);
+  background: var(--timeline-tick-color-60, rgba(255, 255, 255, 0.90));
+}
+.tlTick.day {
+  height: var(--timeline-tick-height-day, 100%);
+  width: var(--timeline-tick-width-day, 2px);
+  background: var(--timeline-tick-color-day, rgba(255, 255, 255, 0.95));
+}
+
+.tlOverlay.ovDate .tlLabel,
+.tlOverlay.ovHours .tlLabel {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  transform: translate(-50%, -50%);
+  font: var(--timeline-label-font, 11px/1 system-ui, sans-serif);
+  font-weight: 400;
+  color: var(--timeline-label-color, rgba(255, 255, 255, 0.88));
+  -webkit-user-select: none;
+  user-select: none;
+  letter-spacing: var(--timeline-label-letter-spacing, 0.04em);
+}
+
+.tlOverlay.ovHours .tlLabel {
+  letter-spacing: var(--timeline-label-hour-letter-spacing, 0.02em);
+  text-transform: none;
+}
+
+.tlOverlay.ovDate .tlLabel {
+  letter-spacing: var(--timeline-label-date-letter-spacing, 0.05em);
+  text-transform: uppercase;
+}
+

@@ -1,0 +1,20 @@
+:root {
+  --diag-height: 32px;
+  --diag-padding-vertical: 6px;
+  --diag-padding-horizontal: 12px;
+  --diag-font-size: 12px;
+  --diag-gap-size: 12px;
+  --diag-backdrop-blur: 6px;
+  --diag-backdrop-saturate: 120%;
+  --diag-box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+  --diag-z-index: 9999;
+  --diag-background: var(--panel-bg, rgba(2,6,23,0.6));
+  --diag-border-color: var(--border-bottom-color, rgba(255,255,255,0.02));
+  --diag-text-color: var(--accent-color, #cbd5e1);
+
+  /* legacy aliases */
+  --gap-size: var(--diag-gap-size);
+  --backdrop-blur: var(--diag-backdrop-blur);
+  --backdrop-saturate: var(--diag-backdrop-saturate);
+  --zindex-diag: var(--diag-z-index);
+}

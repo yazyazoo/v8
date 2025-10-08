@@ -1,0 +1,35 @@
+:root {
+  /* Grid sizing */
+  --grid-row-height: 48px;
+  --grid-channel-label-width: 100px;
+  --grid-channel-label-padding-left: 8px;
+  --grid-channel-label-font-size: 13px;
+  --grid-px-per-minute-base: 2;
+
+  /* Card appearance */
+  --grid-card-padding: 6px;
+  --grid-card-border-radius: 0px;
+  --grid-card-border-width: 1px;
+  --grid-card-font-size: 12px;
+
+  /* Row separators */
+  --grid-row-border-width: 0.5px;
+  --grid-row-border-color: rgba(255,255,255,0.3);
+
+  /* Layering */
+  --grid-zindex-channel-label: 5;
+
+  /* Legacy aliases */
+  --row-height: var(--grid-row-height);
+  --channel-label-width: var(--grid-channel-label-width);
+  --channel-label-padding-left: var(--grid-channel-label-padding-left);
+  --channel-label-font-size: var(--grid-channel-label-font-size);
+  --px-per-min-base: var(--grid-px-per-minute-base);
+  --px-per-min: var(--grid-px-per-minute-base);
+  --card-padding: var(--grid-card-padding);
+  --card-border-radius: var(--grid-card-border-radius);
+  --card-font-size: var(--grid-card-font-size);
+  --row-border-width: var(--grid-row-border-width);
+  --row-border-color: var(--grid-row-border-color);
+  --zindex-channel-label: var(--grid-zindex-channel-label);
+}

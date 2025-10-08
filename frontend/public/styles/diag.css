@@ -1,0 +1,24 @@
+#diag {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: var(--diag-height);
+  z-index: var(--diag-z-index);
+  pointer-events: auto;
+  box-shadow: var(--diag-box-shadow);
+  border-bottom: 1px solid var(--diag-border-color);
+  background: var(--diag-background);
+  -webkit-backdrop-filter: blur(var(--diag-backdrop-blur)) saturate(var(--diag-backdrop-saturate));
+  backdrop-filter: blur(var(--diag-backdrop-blur)) saturate(var(--diag-backdrop-saturate));
+}
+
+#diag-inner {
+  display: flex;
+  gap: var(--diag-gap-size);
+  align-items: center;
+  height: 100%;
+  padding: var(--diag-padding-vertical) var(--diag-padding-horizontal);
+  font-size: var(--diag-font-size);
+  color: var(--diag-text-color);
+}

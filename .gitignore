@@ -1,11 +1,31 @@
-# Ignora tutto di default
-*
+﻿# General
+.DS_Store
+Thumbs.db
 
-# Mantieni il file .gitignore (serve a definire queste regole)
+# Logs
+*.log
+npm-debug.log*
+
+# Node / Frontend build artefacts
+node_modules/
+dist/
+build/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.venv/
+.env
+*.egg-info/
+
+# IDE / editor
+.vscode/
+.idea/
+
+# Data outputs (regenerate via pipeline)
+frontend/public/data/*.json
+frontend/public/data/*.json.gz
 !.gitignore
-
-# Mantieni solo la directory frontend e tutti i suoi contenuti
-# Questo garantisce che nel repository vengano tracciati
-# esclusivamente i file del frontend, come richiesto
-!frontend/
-!frontend/**
+!frontend/public/data/.gitkeep

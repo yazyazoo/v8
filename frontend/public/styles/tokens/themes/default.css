@@ -1,12 +1,14 @@
 /* tema predefinito - importa i file token (punto di import unico)
-	Importante: importare i token prima dei component CSS per garantire disponibilit√† delle variabili.
+   Importante: importare i token prima dei component CSS per garantire disponibilit‡ delle variabili.
 */
 @import '../colors.css';
-@import '../variables.css';
+@import '../grid.css';
+@import '../diag.css';
+@import '../timeline.css';
 @import '../typography.css';
 
 /* File tema: importa i colori base e fornisce override specifici del tema se necessario
-	Override minimi per adattare il tema corrente (lascia vuoto per default).
+   Override minimi per adattare il tema corrente (lascia vuoto per default).
 */
 
 /* Gli eventuali override specifici del tema vanno qui. Lascia vuoto per il tema predefinito. */

@@ -1,0 +1,40 @@
+:root {
+  /* Timeline layout */
+  --timeline-height: 44px;
+  --timeline-row-date: 18px;
+  --timeline-row-hours: 14px;
+  --timeline-row-ticks: 12px;
+  --zindex-timeline: 9998;
+  --timeline-backdrop-blur: var(--diag-backdrop-blur, 6px);
+  --timeline-backdrop-saturate: var(--diag-backdrop-saturate, 120%);
+
+  /* Timeline tick sizing */
+  --timeline-tick-width: 1px;
+  --timeline-tick-width-day: 2px;
+
+  --timeline-tick-height-5: 28%;
+  --timeline-tick-height-15: 48%;
+  --timeline-tick-height-30: 65%;
+  --timeline-tick-height-60: 100%;
+  --timeline-tick-height-day: 100%;
+
+  /* Timeline tick colors */
+  --timeline-tick-color-base: rgba(255, 255, 255, 0.55);
+  --timeline-tick-color-5: rgba(255, 255, 255, 0.45);
+  --timeline-tick-color-15: rgba(255, 255, 255, 0.55);
+  --timeline-tick-color-30: rgba(255, 255, 255, 0.70);
+  --timeline-tick-color-60: rgba(255, 255, 255, 0.90);
+  --timeline-tick-color-day: rgba(255, 255, 255, 0.95);
+
+  /* Timeline palette */
+  --timeline-bg: rgba(6, 10, 24, 0.9);
+  --timeline-border-color: rgba(255, 255, 255, 0.08);
+  --timeline-text-color: #e2e8f0;
+
+  /* Timeline labels */
+  --timeline-label-font: 11px/1 system-ui, sans-serif;
+  --timeline-label-color: rgba(255, 255, 255, 0.88);
+  --timeline-label-letter-spacing: 0.04em;
+  --timeline-label-hour-letter-spacing: 0.02em;
+  --timeline-label-date-letter-spacing: 0.05em;
+}

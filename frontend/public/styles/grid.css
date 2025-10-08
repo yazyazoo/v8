@@ -1,70 +1,50 @@
+/* grid.css: visual styling for the EPG grid */
 
-/* grid.css minimal: solo override e regole effettivamente usate */
-
-/* Impostazioni globali: pagina a schermo intero, nessuna scrollbar sul body, colori da token -> html, body */
-html,body {
-  height: 100%; /* Occupa tutto lo schermo -> html, body */
-  margin: 0; /* Nessun margine esterno -> html, body */
-  padding: 0; /* Nessun padding -> html, body */
-  overflow: hidden; /* Scrollbar solo sul container, non sul body -> html, body */
-  background: var(--bg-color); /* Colore di sfondo principale -> html, body */
-  color: var(--accent-color); /* Colore testo principale -> html, body */
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background: var(--bg-color);
+  color: var(--accent-color);
 }
 
-/* Contenitore virtualizzato della griglia EPG -> #epg-virtual */
-#epg-virtual {
-  position: relative; /* Serve per posizionare elementi assoluti all'interno -> #epg-virtual */
-}
-
-/* Pannello diagnostica (header fisso in alto) -> #diag */
-#diag {
-  background: var(--panel-bg); /* Sfondo semi-trasparente -> #diag */
-  -webkit-backdrop-filter: blur(var(--backdrop-blur)) saturate(var(--backdrop-saturate)); /* Effetto blur/saturazione su Safari -> #diag */
-  backdrop-filter: blur(var(--backdrop-blur)) saturate(var(--backdrop-saturate)); /* Effetto blur/saturazione su browser moderni -> #diag */
-  box-shadow: var(--diag-box-shadow); /* Ombra sotto il pannello -> #diag */
-  border-bottom: 1px solid var(--border-bottom-color); /* Separatore inferiore -> #diag */
-}
-
-/* Contenuto interno del pannello diagnostica -> #diag-inner */
-#diag-inner {
-  color: var(--accent-color); /* Colore testo diagnostica -> #diag-inner */
-}
-
-/* Card EPG: singolo evento/programma -> .card */
 .card {
-  background: var(--card-bg); /* Sfondo card -> .card */
-  border: 1px solid var(--card-border-color); /* Bordo sottile card -> .card */
-  overflow: hidden; /* Nasconde overflow testo -> .card */
-  white-space: nowrap; /* Testo su una sola riga -> .card */
-  text-overflow: ellipsis; /* ... se il testo è troppo lungo -> .card */
-  height: var(--card-height, 58px); /* Altezza card da variabile token/config -> .card */
-  top: 1px; /* Allinea la card verticalmente nella riga (rowHeight 60px) -> .card */
-  position: absolute; /* Necessario per top */
+  background: var(--card-bg);
+  border: var(--grid-card-border-width) solid var(--card-border-color);
+  padding: var(--grid-card-padding);
+  font-size: var(--grid-card-font-size);
+  border-radius: var(--grid-card-border-radius);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  height: var(--card-height, 58px);
+  top: 1px;
 }
 
-/* Etichetta canale: colonna sinistra con nome canale -> .channel-label */
 .channel-label {
-  background: var(--channel-label-bg); /* Sfondo etichetta -> .channel-label */
-  color: var(--accent-color); /* Colore testo -> .channel-label */
-  overflow: hidden; /* Nasconde overflow testo -> .channel-label */
-  white-space: nowrap; /* Testo su una sola riga -> .channel-label */
-  text-overflow: ellipsis; /* ... se il testo è troppo lungo -> .channel-label */
+  background: var(--channel-label-bg);
+  color: var(--accent-color);
+  width: var(--grid-channel-label-width);
+  padding-left: var(--grid-channel-label-padding-left);
+  font-size: var(--grid-channel-label-font-size);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  z-index: var(--grid-zindex-channel-label);
 }
 
-/* Riga della griglia: contiene le card di un canale -> .row */
 .row {
-  height: var(--row-height); /* Altezza riga da token -> .row */
+  height: var(--grid-row-height);
 }
 
-/* Separatore tra righe: linea orizzontale sottile -> .row-sep */
 .row-sep {
-  position: absolute; /* Posizionamento assoluto nella griglia -> .row-sep */
+  position: absolute;
   left: 0;
   width: 100%;
-  height: var(--row-border-width, 0.5px); /* Spessore linea separatrice, molto fine -> .row-sep */
-  background: var(--row-border-color, rgba(255,255,255,0.3)); /* Colore linea separatrice, chiara -> .row-sep */
+  height: var(--grid-row-border-width);
+  background: var(--grid-row-border-color);
   pointer-events: none;
   will-change: transform;
   z-index: 2;
 }
-

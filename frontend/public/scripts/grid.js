@@ -45,8 +45,6 @@
   let pxPerMin = pxPerMinBase * zoom;
   // le dimensioni preferiscono i valori presenti nella config se disponibili
   const rowHeight = Number((clientConfig.styles && clientConfig.styles.sizes && clientConfig.styles.sizes.rowHeight) || clientConfig.rowHeight);
-  const diagHeight = Number((clientConfig.styles && clientConfig.styles.sizes && clientConfig.styles.sizes.diagHeight) || clientConfig.diagHeight);
-  const channelLabelWidth = Number((clientConfig.styles && clientConfig.styles.sizes && clientConfig.styles.sizes.channelLabelWidth) || clientConfig.channelLabelWidth);
 
   // calcola il min start globale
   let minStart = Infinity, maxEnd = 0;
@@ -66,6 +64,18 @@
     maxEnd = minStart + 3600000;
   }
 
+  if (typeof window !== 'undefined') {
+    const prevState = window.state || {};
+    window.state = Object.assign(prevState, {
+      pxPerMinute: pxPerMin,
+      datasetStartEpochMs: minStart
+    });
+    if (!prevState.__ready) {
+      window.state.__ready = true;
+      document.dispatchEvent(new CustomEvent('epg:state-ready'));
+    }
+  }
+
   const totalMinutes = Math.ceil((maxEnd - minStart)/60000);
   const totalWidth = totalMinutes * pxPerMin;
   const totalHeight = channels.length * rowHeight;
@@ -75,30 +85,15 @@
 
   const container = document.getElementById('epg-container');
   const virtual = document.getElementById('epg-virtual');
-  const timelineStrip = document.getElementById('timeline-strip');
-  const timelineContent = document.getElementById('timeline-content');
-  const timelineRows = timelineContent ? {
-    hours: timelineContent.querySelector('[data-row="hours"]'),
-    date: timelineContent.querySelector('[data-row="date"]'),
-    ticks: timelineContent.querySelector('[data-row="ticks"]')
-  } : {};
 
-  const locale = (document.documentElement && document.documentElement.lang) || (typeof navigator !== 'undefined' && navigator.language) || 'en-US';
-  const dateFormatter = (typeof Intl !== 'undefined' && Intl.DateTimeFormat) ? new Intl.DateTimeFormat(locale, { weekday: 'short', day: '2-digit', month: 'short' }) : null;
-  const hourFormatter = (typeof Intl !== 'undefined' && Intl.DateTimeFormat) ? new Intl.DateTimeFormat(locale, { hour: '2-digit', minute: '2-digit' }) : null;
-
-  const HOUR_MS = 60 * 60000;
-  const DAY_MS = 24 * 60 * 60000;
-  const FIVE_MIN_MS = 5 * 60000;
-
-  function getTimelineHeight(){
-    return timelineStrip ? timelineStrip.offsetHeight : 0;
-  }
 
   // imposta le dimensioni virtuali
   function updateVirtualSize(){
     pxPerMin = pxPerMinBase * zoom;
     const w = Math.max(Math.ceil(((maxEnd - minStart)/60000) * pxPerMin), 1);
+    if (typeof window !== 'undefined' && window.state) {
+      window.state.pxPerMinute = pxPerMin;
+    }
     const h = channels.length * rowHeight;
     virtual.style.width = w + 'px';
     virtual.style.height = h + 'px';
@@ -191,131 +186,6 @@
     return {totalWidth: parseInt(virtual.style.width,10), totalHeight: parseInt(virtual.style.height,10), items, visibleRowStart, visibleRowEnd};
   }
 
-  function updateTimeline(viewport){
-    if(!timelineStrip || !timelineContent) return;
-    if(!Number.isFinite(minStart) || !Number.isFinite(maxEnd)) return;
-    const pxPerMs = pxPerMin / 60000;
-    const bufferMs = 30 * 60000;
-    const viewportStartMs = minStart + (viewport.x / pxPerMin) * 60000;
-    let startMs = viewportStartMs;
-    let visibleDurationMs = (viewport.width / pxPerMin) * 60000;
-    if(!Number.isFinite(visibleDurationMs) || visibleDurationMs <= 0){
-      visibleDurationMs = 2 * HOUR_MS;
-    }
-    let endMs = startMs + visibleDurationMs;
-    startMs = Math.max(minStart, startMs - bufferMs);
-    endMs = Math.min(maxEnd, endMs + bufferMs);
-    if(endMs - startMs < FIVE_MIN_MS){
-      endMs = Math.min(maxEnd, startMs + FIVE_MIN_MS);
-    }
-    if(endMs <= startMs) return;
-    const virtualWidth = parseInt(virtual.style.width, 10) || virtual.offsetWidth || Math.max(1, viewport.width);
-    timelineContent.style.width = `${virtualWidth}px`;
-    timelineContent.style.transform = 'translateX(0)';
-    if (typeof window !== 'undefined') {
-      window.__timelineState = {startMs, endMs, viewportStartMs, pxPerMin};
-    }
-    renderTimelineDates(startMs, endMs, pxPerMs);
-    renderTimelineHours(startMs, endMs, pxPerMs);
-    renderTimelineTicks(startMs, endMs, pxPerMs);
-  }
-
-
-  function renderTimelineDates(startMs, endMs, pxPerMs){
-    const row = timelineRows.date;
-    if(!row) return;
-    const fragment = document.createDocumentFragment();
-    const baseOffset = Number(channelLabelWidth) || 0;
-    let cursor = Math.floor(startMs / DAY_MS) * DAY_MS;
-    if(cursor > startMs) cursor -= DAY_MS;
-    while(cursor < endMs){
-      const next = cursor + DAY_MS;
-      const segmentStart = Math.max(cursor, startMs);
-      const segmentEnd = Math.min(next, endMs);
-      if(segmentEnd > segmentStart){
-        const label = document.createElement('div');
-        label.className = 'timeline-label timeline-label-date';
-        const center = segmentStart + ((segmentEnd - segmentStart) / 2);
-        label.style.left = `${baseOffset + ((center - minStart) * pxPerMs)}px`;
-        label.textContent = formatDateLabel(segmentStart, segmentEnd);
-        fragment.appendChild(label);
-      }
-      cursor = next;
-    }
-    row.replaceChildren(fragment);
-  }
-
-
-  function renderTimelineHours(startMs, endMs, pxPerMs){
-    const row = timelineRows.hours;
-    if(!row) return;
-    const fragment = document.createDocumentFragment();
-    const baseOffset = Number(channelLabelWidth) || 0;
-    let current = Math.floor(startMs / HOUR_MS) * HOUR_MS;
-    if(current > startMs) current -= HOUR_MS;
-    while(current <= endMs + HOUR_MS){
-      const left = baseOffset + ((current - minStart) * pxPerMs);
-      const label = document.createElement('div');
-      label.className = 'timeline-hour';
-      label.style.left = `${left}px`;
-      label.textContent = formatHourLabel(current);
-      fragment.appendChild(label);
-      current += HOUR_MS;
-    }
-    row.replaceChildren(fragment);
-  }
-
-
-  function renderTimelineTicks(startMs, endMs, pxPerMs){
-    const row = timelineRows.ticks;
-    if(!row) return;
-    const fragment = document.createDocumentFragment();
-    const baseOffset = Number(channelLabelWidth) || 0;
-    let current = Math.floor(startMs / FIVE_MIN_MS) * FIVE_MIN_MS;
-    if(current > startMs) current -= FIVE_MIN_MS;
-    while(current <= endMs + FIVE_MIN_MS){
-      const left = baseOffset + ((current - minStart) * pxPerMs);
-      const tick = document.createElement('div');
-      tick.className = `timeline-tick ${tickClassForMs(current)}`;
-      tick.style.left = `${left}px`;
-      fragment.appendChild(tick);
-      current += FIVE_MIN_MS;
-    }
-    row.replaceChildren(fragment);
-  }
-
-
-  function formatDateLabel(startMs, endMs){
-    if(dateFormatter){
-      const startLabel = dateFormatter.format(new Date(startMs));
-      const endLabel = dateFormatter.format(new Date(endMs - 1));
-      return startLabel === endLabel ? startLabel : `${startLabel} | ${endLabel}`;
-    }
-    const startDate = new Date(startMs);
-    const endDate = new Date(endMs - 1);
-    const startLabel = `${String(startDate.getDate()).padStart(2, '0')}/${String(startDate.getMonth() + 1).padStart(2, '0')}`;
-    if(startDate.toDateString() === endDate.toDateString()) return startLabel;
-    const endLabel = `${String(endDate.getDate()).padStart(2, '0')}/${String(endDate.getMonth() + 1).padStart(2, '0')}`;
-    return `${startLabel}-${endLabel}`;
-  }
-
-  function formatHourLabel(ms){
-    if(hourFormatter) return hourFormatter.format(new Date(ms));
-    const date = new Date(ms);
-    const hh = String(date.getHours()).padStart(2, '0');
-    const mm = String(date.getMinutes()).padStart(2, '0');
-    return `${hh}:${mm}`;
-  }
-
-  function tickClassForMs(ms){
-    const date = new Date(ms);
-    const minutes = date.getMinutes();
-    if(minutes === 0) return 'tick-60';
-    if(minutes % 30 === 0) return 'tick-30';
-    if(minutes % 15 === 0) return 'tick-15';
-    return 'tick-5';
-  }
-
   // funzione di render: riutilizza i nodi DOM
   function render(items){
   // marca tutti gli elementi usati per essere rilasciati (itera i figli per velocità)
@@ -352,30 +222,27 @@
         domRealCount--;
       }
     }
-  // aggiorna la diagnostica
-    updateDiag(items.length, resVisibleRows(items));
+  // notifica la diagnostica
+    const visibleCards = items.length;
+    const visibleChannels = resVisibleRows(items);
+    const totalHours = (maxEnd - minStart) / 3600000;
+    const detail = {
+      totalCards: totalCardsStatic,
+      totalChannels: channels.length,
+      totalHours,
+      totalDays: totalHours / 24,
+      visibleCards,
+      visibleChannels,
+      loadTimeMs,
+      domRealCount
+    };
+    document.dispatchEvent(new CustomEvent('epg:diag-update', { detail }));
   }
 
   function resVisibleRows(items){
     const set = new Set();
     for(const it of items) set.add(it.channelIndex);
     return set.size;
-  }
-
-  function updateDiag(visibleCards, visibleChannels){
-  // aggiornamenti DOM memorizzati per la diagnostica
-    const el = id => document.getElementById(id);
-  // totalCards è statico (calcolato una sola volta più sotto)
-    el('diag-total-cards').textContent = `cards: ${totalCardsStatic}`;
-    el('diag-total-ch').textContent = `channels: ${channels.length}`;
-    const hours = ((maxEnd-minStart)/1000/3600);
-  const hoursRounded = Math.round(hours*10)/10; // 1 decimale
-  const daysRounded = Math.round((hours/24)*10)/10; // giorni con 1 decimale
-    el('diag-total-hours').textContent = `hours: ${hoursRounded} (${daysRounded}d)`;
-    el('diag-visible-cards').textContent = `visible-cards: ${visibleCards}`;
-    el('diag-visible-ch').textContent = `visible-ch: ${visibleChannels}`;
-    el('diag-dom-all').textContent = `${loadTimeMs}ms`;
-    el('diag-dom-real').textContent = `dom-real: ${domRealCount}`;
   }
 
   // viewport iniziale centrato sul momento attuale
@@ -406,10 +273,18 @@
       return;
     }
     const viewport = {x: container.scrollLeft, y: container.scrollTop, width, height};
-    const timelineOffset = getTimelineHeight();
-    const res = computeVisibleItems(viewport, timelineOffset);
+    const res = computeVisibleItems(viewport, 0);
     render(res.items);
-    updateTimeline(viewport);
+    if (typeof window !== 'undefined') {
+      const viewportStartMs = minStart + (viewport.x / pxPerMin) * 60000;
+      window.state = Object.assign(window.state || {}, {
+        pxPerMinute: pxPerMin,
+        datasetStartEpochMs: minStart,
+        viewportStartMs,
+        viewportX: viewport.x,
+        viewportWidth: viewport.width
+      });
+    }
   }
 
   // imposta lo scroll iniziale per centrare
