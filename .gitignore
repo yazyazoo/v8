@@ -25,7 +25,9 @@ __pycache__/
 .idea/
 
 # Data outputs (regenerate via pipeline)
-frontend/public/data/*.json
-frontend/public/data/*.json.gz
-!.gitignore
+frontend/public/data/*
 !frontend/public/data/.gitkeep
+
+# Pipeline temp files
+pipeline/tmp_*
+!.gitignore

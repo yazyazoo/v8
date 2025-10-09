@@ -2,9 +2,14 @@
 
 :root {
   --font-family-base: 'Roboto', system-ui, -apple-system, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
-  --font-family-accent: 'Roboto', system-ui, -apple-system, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+  --font-family-grid: 'Roboto', system-ui, -apple-system, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+  --font-family-diag: 'Roboto', system-ui, -apple-system, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+  --font-family-timeline: 'Roboto', system-ui, -apple-system, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
 
   --font-size-base: 13px;
-  --font-size-meta: 12px;
-  --font-size-channel-label: var(--font-size-meta);
+  --font-size-grid-card: 12px;
+  --font-size-grid-channel-label: 13px;
+  --font-size-grid-meta: 12px;
+  --font-size-diag: 12px;
+  --font-size-timeline-label: 11px;
 }

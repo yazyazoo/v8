@@ -19,6 +19,7 @@
   align-items: center;
   height: 100%;
   padding: var(--diag-padding-vertical) var(--diag-padding-horizontal);
-  font-size: var(--diag-font-size);
+  font-size: var(--font-size-diag);
   color: var(--diag-text-color);
+  font-family: var(--font-family-diag);
 }

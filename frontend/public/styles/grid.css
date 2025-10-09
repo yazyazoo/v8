@@ -7,13 +7,14 @@ html, body {
   overflow: hidden;
   background: var(--bg-color);
   color: var(--accent-color);
+  font-family: var(--font-family-grid);
 }
 
 .card {
   background: var(--card-bg);
   border: var(--grid-card-border-width) solid var(--card-border-color);
   padding: var(--grid-card-padding);
-  font-size: var(--grid-card-font-size);
+  font-size: var(--font-size-grid-card);
   border-radius: var(--grid-card-border-radius);
   overflow: hidden;
   white-space: nowrap;
@@ -27,7 +28,7 @@ html, body {
   color: var(--accent-color);
   width: var(--grid-channel-label-width);
   padding-left: var(--grid-channel-label-padding-left);
-  font-size: var(--grid-channel-label-font-size);
+  font-size: var(--font-size-grid-channel-label);
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;

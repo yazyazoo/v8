@@ -4,9 +4,9 @@
 .card {
   position: absolute; /* Posizionamento nella griglia -> .card */
   box-sizing: border-box; /* Include padding e bordo nel calcolo -> .card */
-  padding: var(--card-padding); /* Padding interno -> .card */
-  font-size: var(--card-font-size); /* Dimensione testo -> .card */
-  border-radius: var(--card-border-radius); /* Arrotondamento bordo -> .card */
+  padding: var(--grid-card-padding); /* Padding interno -> .card */
+  font-size: var(--font-size-grid-card); /* Dimensione testo -> .card */
+  border-radius: var(--grid-card-border-radius); /* Arrotondamento bordo -> .card */
   background: var(--card-bg); /* Sfondo -> .card */
   /* Bordo sottile 0.2px con box-shadow per compatibilità cross-browser -> .card */
   border: none;

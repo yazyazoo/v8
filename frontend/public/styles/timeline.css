@@ -50,7 +50,9 @@
   top: 50%;
   left: 0;
   transform: translate(-50%, -50%);
-  font: var(--timeline-label-font, 11px/1 system-ui, sans-serif);
+  font-family: var(--font-family-timeline);
+  font-size: var(--font-size-timeline-label);
+  line-height: 1;
   font-weight: 400;
   color: var(--timeline-label-color, rgba(255, 255, 255, 0.88));
   -webkit-user-select: none;

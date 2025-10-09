@@ -32,7 +32,6 @@
   --timeline-text-color: #e2e8f0;
 
   /* Timeline labels */
-  --timeline-label-font: 11px/1 system-ui, sans-serif;
   --timeline-label-color: rgba(255, 255, 255, 0.88);
   --timeline-label-letter-spacing: 0.04em;
   --timeline-label-hour-letter-spacing: 0.02em;
