@@ -3,6 +3,7 @@
 */
 @import '../colors.css';
 @import '../grid.css';
+@import '../sidebar.css';
 @import '../diag.css';
 @import '../timeline.css';
 @import '../typography.css';
@@ -12,3 +13,4 @@
 */
 
 /* Gli eventuali override specifici del tema vanno qui. Lascia vuoto per il tema predefinito. */
+

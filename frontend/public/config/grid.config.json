@@ -1,11 +1,10 @@
 {
-  "dataPath": "data/epg_merged.json",
+  "dataPath": "data2/epg_merged.json",
   "pxPerMinBase": 2,
   "initialZoom": 1.0,
   "rowHeight": 60,
   "cardHeight": 58,
   "diagHeight": 32,
-  "channelLabelWidth": 100,
   "bufferLeftHours": 0,
   "bufferRightHours": 4,
   "rowsBuffer": 5,

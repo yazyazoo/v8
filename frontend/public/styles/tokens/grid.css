@@ -1,7 +1,6 @@
 :root {
   /* Grid sizing */
   --grid-row-height: 48px;
-  --grid-channel-label-width: 100px;
   --grid-channel-label-padding-left: 8px;
   --grid-px-per-minute-base: 2;
 

@@ -62,18 +62,23 @@ import { TIMELINE_CONFIG } from './config/timeline.config.js';
     const state = (typeof getState === 'function' ? getState() : window.state) || {};
     const pxPerMinute = Number(state.pxPerMinute) || 5;
     const dataStart = Number(state.datasetStartEpochMs) || 0;
-    const width = scroller.clientWidth || scroller.offsetWidth || 0;
+    const rawWidth = scroller.clientWidth || scroller.offsetWidth || 0;
     const scrollLeft = scroller.scrollLeft || 0;
-    const viewStart = dataStart + (scrollLeft / pxPerMinute) * 60_000;
-    const viewEnd = viewStart + (width / pxPerMinute) * 60_000;
-    return { pxPerMinute, dataStart, width, scrollLeft, viewStart, viewEnd };
+    const labelWidth = Number(state.channelLabelWidthPx) || 0;
+    const effectiveWidth = Math.max(0, rawWidth - labelWidth);
+    const effectiveScroll = Math.max(0, scrollLeft - labelWidth);
+    const viewStart = dataStart + (effectiveScroll / pxPerMinute) * 60_000;
+    const viewEnd = viewStart + (effectiveWidth / pxPerMinute) * 60_000;
+    return { pxPerMinute, dataStart, width: rawWidth, effectiveWidth, scrollLeft, effectiveScroll, labelWidth, viewStart, viewEnd };
   }
 
   function renderTicks({ overlay, scroller, getState }) {
     const info = getViewportInfo(scroller, getState);
     const ppm = info.pxPerMinute;
-    const W = info.width;
+    const W = info.effectiveWidth;
+    const offset = info.labelWidth;
     overlay.style.width = `${W}px`;
+    overlay.style.transform = offset ? `translateX(${offset}px)` : 'translateX(0px)';
     if (ppm <= 0 || W <= 0) {
       overlay.textContent = '';
       return;
@@ -109,8 +114,10 @@ import { TIMELINE_CONFIG } from './config/timeline.config.js';
   function renderHours({ overlay, scroller, getState }) {
     const info = getViewportInfo(scroller, getState);
     const ppm = info.pxPerMinute;
-    const W = info.width;
+    const W = info.effectiveWidth;
+    const offset = info.labelWidth;
     overlay.style.width = `${W}px`;
+    overlay.style.transform = offset ? `translateX(${offset}px)` : 'translateX(0px)';
     if (ppm <= 0 || W <= 0) {
       overlay.textContent = '';
       return;
@@ -144,8 +151,10 @@ import { TIMELINE_CONFIG } from './config/timeline.config.js';
   function renderDates({ overlay, scroller, getState }) {
     const info = getViewportInfo(scroller, getState);
     const ppm = info.pxPerMinute;
-    const W = info.width;
+    const W = info.effectiveWidth;
+    const offset = info.labelWidth;
     overlay.style.width = `${W}px`;
+    overlay.style.transform = offset ? `translateX(${offset}px)` : 'translateX(0px)';
     if (ppm <= 0 || W <= 0) {
       overlay.textContent = '';
       return;
@@ -238,5 +247,4 @@ import { TIMELINE_CONFIG } from './config/timeline.config.js';
 
   window.TimelineVirtual = { init };
 })();
-
 

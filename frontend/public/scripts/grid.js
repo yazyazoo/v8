@@ -45,6 +45,9 @@
   let pxPerMin = pxPerMinBase * zoom;
   // le dimensioni preferiscono i valori presenti nella config se disponibili
   const rowHeight = Number((clientConfig.styles && clientConfig.styles.sizes && clientConfig.styles.sizes.rowHeight) || clientConfig.rowHeight);
+  const sidebarWidth = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--sidebar-width')) || 0;
+  
+  
 
   // calcola il min start globale
   let minStart = Infinity, maxEnd = 0;
@@ -68,7 +71,8 @@
     const prevState = window.state || {};
     window.state = Object.assign(prevState, {
       pxPerMinute: pxPerMin,
-      datasetStartEpochMs: minStart
+      datasetStartEpochMs: minStart,
+      channelLabelWidthPx: sidebarWidth
     });
     if (!prevState.__ready) {
       window.state.__ready = true;
@@ -85,6 +89,26 @@
 
   const container = document.getElementById('epg-container');
   const virtual = document.getElementById('epg-virtual');
+  const sidebar = document.getElementById('channel-sidebar');
+
+  if (sidebar) {
+    sidebar.innerHTML = '';
+    const frag = document.createDocumentFragment();
+    channels.forEach((ch) => {
+      const label = document.createElement('div');
+      label.className = 'channel-label';
+      label.setAttribute('data-channel-id', ch.id);
+      label.style.height = rowHeight + 'px';
+
+      const text = document.createElement('span');
+      text.className = 'label-text';
+      text.textContent = (ch && ch.name) ? ch.name : ch.id;
+
+      label.appendChild(text);
+      frag.appendChild(label);
+    });
+    sidebar.appendChild(frag);
+  }
 
 
   // imposta le dimensioni virtuali
@@ -95,8 +119,16 @@
       window.state.pxPerMinute = pxPerMin;
     }
     const h = channels.length * rowHeight;
-    virtual.style.width = w + 'px';
+    virtual.style.width = (w + sidebarWidth) + 'px';
     virtual.style.height = h + 'px';
+    if (sidebar) {
+      if (sidebarWidth > 0) {
+        sidebar.style.width = sidebarWidth + 'px';
+      } else {
+        sidebar.style.removeProperty('width');
+      }
+      sidebar.style.height = h + 'px';
+    }
   }
   updateVirtualSize();
 
@@ -125,9 +157,11 @@
   // calcola gli elementi visibili (riutilizzando l'algoritmo precedente)
   // calcola la visibilità con buffer (orizzontale in minuti, verticale per righe)
   function computeVisibleItems(viewport, timelineOffset){
-    const viewStartMs = minStart + (viewport.x / pxPerMin) * 60000;
-    const viewEndMs = minStart + ((viewport.x + viewport.width) / pxPerMin) * 60000;
-  // applica i buffer dalla config client (ore -> minuti)
+    const effectiveWidthPx = Math.max(0, (viewport.width || 0) - sidebarWidth);
+    const effectiveScrollPx = Math.max(0, (viewport.x || 0) - sidebarWidth);
+    const viewStartMs = minStart + (effectiveScrollPx / pxPerMin) * 60000;
+    const viewEndMs = minStart + ((effectiveScrollPx + effectiveWidthPx) / pxPerMin) * 60000;
+// applica i buffer dalla config client (ore -> minuti)
     const bufferLeftMin = (Number(clientConfig.bufferLeftHours) || 0) * 60;
     const bufferRightMin = (Number(clientConfig.bufferRightHours) || 0) * 60;
     const rowsBuffer = Number(clientConfig.rowsBuffer) || 0;
@@ -172,8 +206,8 @@
           const x = ((startMs - minStart)/60000) * pxPerMin;
           const width = ((stopMs - startMs)/60000) * pxPerMin;
           const y = row * rowHeight;
-          const visibleLeft = Math.max(x, viewport.x);
-          const visibleRight = Math.min(x+width, viewport.x+viewport.width);
+          const visibleLeft = Math.max(x, effectiveScrollPx);
+          const visibleRight = Math.min(x+width, effectiveScrollPx + effectiveWidthPx);
           const visibleWidth = Math.max(0, visibleRight-visibleLeft);
           const title = getTitle(p);
           const desc = getDesc(p);
@@ -276,13 +310,16 @@
     const res = computeVisibleItems(viewport, 0);
     render(res.items);
     if (typeof window !== 'undefined') {
-      const viewportStartMs = minStart + (viewport.x / pxPerMin) * 60000;
+      const effectiveWidthPx = Math.max(0, viewport.width - sidebarWidth);
+      const effectiveScrollPx = Math.max(0, viewport.x - sidebarWidth);
+      const viewportStartMs = minStart + (effectiveScrollPx / pxPerMin) * 60000;
       window.state = Object.assign(window.state || {}, {
         pxPerMinute: pxPerMin,
         datasetStartEpochMs: minStart,
+        channelLabelWidthPx: sidebarWidth,
         viewportStartMs,
-        viewportX: viewport.x,
-        viewportWidth: viewport.width
+        viewportX: effectiveScrollPx,
+        viewportWidth: effectiveWidthPx
       });
     }
   }

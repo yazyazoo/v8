@@ -24,15 +24,26 @@ html, body {
 }
 
 .channel-label {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: flex-start;
+  height: var(--card-height, 58px);
+  padding: 0 var(--grid-channel-label-padding-left);
+  font-size: var(--font-size-grid-channel-label);
+  font-family: var(--font-family-grid);
   background: var(--channel-label-bg);
   color: var(--accent-color);
-  width: var(--grid-channel-label-width);
-  padding-left: var(--grid-channel-label-padding-left);
-  font-size: var(--font-size-grid-channel-label);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
-  z-index: var(--grid-zindex-channel-label);
+}
+
+.channel-label .label-text {
+  flex: 1 1 auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .row {
@@ -49,3 +60,4 @@ html, body {
   will-change: transform;
   z-index: 2;
 }
+
