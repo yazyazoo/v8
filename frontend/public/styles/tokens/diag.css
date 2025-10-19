@@ -7,7 +7,7 @@
   --diag-backdrop-saturate: 120%;
   --diag-box-shadow: 0 6px 20px rgba(0,0,0,0.4);
   --diag-z-index: 9999;
-  --diag-background: var(--panel-bg, rgba(2,6,23,0.6));
+  --diag-background: var(--panel-bg, rgb(0, 0, 0));
   --diag-border-color: var(--border-bottom-color, rgba(255,255,255,0.02));
   --diag-text-color: var(--accent-color, #cbd5e1);
 }

@@ -66,7 +66,7 @@ import { TIMELINE_CONFIG } from './config/timeline.config.js';
     const scrollLeft = scroller.scrollLeft || 0;
     const labelWidth = Number(state.channelLabelWidthPx) || 0;
     const effectiveWidth = Math.max(0, rawWidth - labelWidth);
-    const effectiveScroll = Math.max(0, scrollLeft - labelWidth);
+    const effectiveScroll = Math.max(0, scrollLeft);
     const viewStart = dataStart + (effectiveScroll / pxPerMinute) * 60_000;
     const viewEnd = viewStart + (effectiveWidth / pxPerMinute) * 60_000;
     return { pxPerMinute, dataStart, width: rawWidth, effectiveWidth, scrollLeft, effectiveScroll, labelWidth, viewStart, viewEnd };

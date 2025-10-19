@@ -14,9 +14,108 @@
   const dataPath = clientConfig.dataPath || 'frontend/public/data/epg_merged.json';
   const res = await fetch(dataPath);
   const data = await res.json();
+  const orderPath = clientConfig.orderPath || 'data/merged_order.json';
+  let orderEntries = [];
+  try {
+    const orderRes = await fetch(orderPath);
+    if (orderRes.ok) {
+      const orderJson = await orderRes.json();
+      orderEntries = Array.isArray(orderJson.order) ? orderJson.order : [];
+    }
+  } catch (err) {
+    console.warn('Impossibile caricare merged_order.json:', err);
+  }
   const loadTimeMs = Math.round(((typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now()) - t0);
-  const channels = Array.isArray(data.channels) ? data.channels : [];
+  const rawChannels = Array.isArray(data.channels) ? data.channels : [];
+  const rankByIdExact = new Map();
+  const rankByIdNormalized = new Map();
+  const entryByExactId = new Map();
+  const entryByNormalizedId = new Map();
+  const normalizeId = (value) => {
+    if (typeof value !== 'string') return '';
+    return value.trim().toLowerCase();
+  };
+  orderEntries.forEach((entry, idx) => {
+    if (!entry || !entry.id) return;
+    if (!entryByExactId.has(entry.id)) {
+      entryByExactId.set(entry.id, entry);
+    }
+    const canonicalNormalized = normalizeId(entry.id);
+    if (canonicalNormalized && !entryByNormalizedId.has(canonicalNormalized)) {
+      entryByNormalizedId.set(canonicalNormalized, entry);
+    }
+    const rankVal = Number.isFinite(entry.rank) ? entry.rank : (idx + 1_000_000);
+    const ids = [entry.id];
+    if (Array.isArray(entry.aliases)) {
+      entry.aliases.forEach((alias) => ids.push(alias));
+    }
+    ids.forEach((identifier) => {
+      if (typeof identifier !== 'string' || !identifier) return;
+      if (!entryByExactId.has(identifier)) {
+        entryByExactId.set(identifier, entry);
+      }
+      if (!rankByIdExact.has(identifier)) {
+        rankByIdExact.set(identifier, rankVal);
+      }
+      const normalizedKey = normalizeId(identifier);
+      if (normalizedKey && !rankByIdNormalized.has(normalizedKey)) {
+        rankByIdNormalized.set(normalizedKey, rankVal);
+      }
+      if (normalizedKey && !entryByNormalizedId.has(normalizedKey)) {
+        entryByNormalizedId.set(normalizedKey, entry);
+      }
+    });
+  });
+  const decoratedChannels = rawChannels.map((ch) => {
+    if (!ch || typeof ch !== 'object') return ch;
+    const channelId = ch.id;
+    const normalizedId = normalizeId(channelId);
+    const matchedEntry = (typeof channelId === 'string' && entryByExactId.get(channelId)) || (normalizedId ? entryByNormalizedId.get(normalizedId) : undefined);
+    let rankOverride;
+    if (typeof channelId === 'string' && rankByIdExact.has(channelId)) {
+      rankOverride = rankByIdExact.get(channelId);
+    } else {
+      rankOverride = normalizedId ? rankByIdNormalized.get(normalizedId) : undefined;
+    }
+    const next = Object.assign({}, ch);
+    if (matchedEntry) {
+      Object.defineProperty(next, '__orderEntry', {
+        value: matchedEntry,
+        enumerable: false
+      });
+    }
+    if (rankOverride !== undefined) {
+      next.rank = rankOverride;
+    }
+    const pinFlag = matchedEntry ? !!matchedEntry.pin : !!ch.pin;
+    const hiddenFlag = matchedEntry ? !!matchedEntry.hidden : !!ch.hidden;
+    next.pin = pinFlag;
+    next.hidden = hiddenFlag;
+    return next;
+  });
+  // Modalità pipeline: usa l'ordine generato dagli output (abilita questa riga e disabilita quella sotto)
+  // const channels = decoratedChannels;
+  // Modalità rank (default): ordina con i rank letti da merged_order.json
+  const filteredChannels = decoratedChannels.filter((ch) => !(ch && typeof ch === 'object' && ch.hidden));
+  const channels = filteredChannels.slice().sort((a, b) => {
+    const aPin = !!(a && a.pin);
+    const bPin = !!(b && b.pin);
+    if (aPin !== bPin) return aPin ? -1 : 1;
+    const aRank = (a && Number.isFinite(a.rank)) ? a.rank : Number.MAX_SAFE_INTEGER;
+    const bRank = (b && Number.isFinite(b.rank)) ? b.rank : Number.MAX_SAFE_INTEGER;
+    if (aRank !== bRank) return aRank - bRank;
+    const aName = (a && (a['display-name'] || a.name || a.id || '')).toLowerCase();
+    const bName = (b && (b['display-name'] || b.name || b.id || '')).toLowerCase();
+    return aName.localeCompare(bName);
+  });
   const programmes = data.programmes || {};
+
+  function getChannelName(channel){
+    if (!channel || typeof channel !== 'object') return '';
+    if (typeof channel['display-name'] === 'string' && channel['display-name']) return channel['display-name'];
+    if (typeof channel.name === 'string' && channel.name) return channel.name;
+    return channel.id || '';
+  }
 
   function getStartMs(programme){
     if (!programme || typeof programme !== 'object') return NaN;
@@ -36,6 +135,141 @@
   }
   function getIcon(programme){
     return (programme && (programme.icon ?? programme.i)) || '';
+  }
+
+  const LOCAL_LOGO_EXTENSIONS = ['.png', '.svg', '.webp'];
+  const NO_LOGO_DATA_URL = (() => {
+    const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="160" height="90" viewBox="0 0 160 90"><rect width="160" height="90" rx="10" fill="#202020"/><text x="80" y="55" text-anchor="middle" font-family="Arial, sans-serif" font-size="28" fill="#f5f5f5">NO LOGO</text></svg>';
+    return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+  })();
+
+  function isAbsoluteAsset(url){
+    if (typeof url !== 'string') return false;
+    if (url.startsWith('data:') || url.startsWith('blob:')) return true;
+    return /^(?:[a-z][a-z0-9+.-]*:)?\/\//i.test(url);
+  }
+
+  function resolveAssetUrl(pathValue){
+    if (!pathValue || isAbsoluteAsset(pathValue)) {
+      return pathValue;
+    }
+    try {
+      const baseHref = (typeof document !== 'undefined' && document.baseURI) ? document.baseURI : (typeof window !== 'undefined' && window.location ? window.location.href : undefined);
+      if (baseHref) {
+        const candidate = pathValue.replace(/^\.\//, '');
+        return new URL(candidate, baseHref).href;
+      }
+    } catch (err) {
+      // ignore and fallback below
+    }
+    if (pathValue.startsWith('./') || pathValue.startsWith('/')) {
+      return pathValue;
+    }
+    return './' + pathValue;
+  }
+
+  function buildLocalLogoCandidates(channel){
+    const variants = new Set();
+    const addVariant = (value) => {
+      if (!value || typeof value !== 'string') return;
+      const trimmed = value.trim();
+      if (!trimmed) return;
+      variants.add(trimmed);
+      const collapsed = trimmed.replace(/\s+/g, '');
+      if (collapsed && collapsed !== trimmed) {
+        variants.add(collapsed);
+      }
+      const lower = trimmed.toLowerCase();
+      if (lower) {
+        variants.add(lower);
+        const lowerCollapsed = lower.replace(/\s+/g, '');
+        if (lowerCollapsed && lowerCollapsed !== lower) {
+          variants.add(lowerCollapsed);
+        }
+      }
+    };
+    if (channel && typeof channel.id === 'string') {
+      addVariant(channel.id);
+    }
+    const displayName = getChannelName(channel);
+    if (displayName) {
+      addVariant(displayName);
+    }
+    const orderEntry = channel && channel.__orderEntry;
+    if (orderEntry) {
+      if (typeof orderEntry.id === 'string') {
+        addVariant(orderEntry.id);
+      }
+      if (Array.isArray(orderEntry.aliases)) {
+        orderEntry.aliases.forEach(addVariant);
+      }
+    }
+    if (channel && Array.isArray(channel.aliases)) {
+      channel.aliases.forEach(addVariant);
+    }
+    const normalized = normalizeId(channel && channel.id ? channel.id : '');
+    if (normalized) {
+      addVariant(normalized);
+    }
+    const paths = [];
+    const seen = new Set();
+    variants.forEach((base) => {
+      const safeBase = base.replace(/[\\/]+/g, '_');
+      LOCAL_LOGO_EXTENSIONS.forEach((ext) => {
+        const fileName = safeBase.endsWith(ext) ? safeBase : safeBase + ext;
+        const encoded = 'logos/' + encodeURIComponent(fileName);
+        if (!seen.has(encoded)) {
+          seen.add(encoded);
+          paths.push(encoded);
+        }
+      });
+    });
+    return paths;
+  }
+
+  function setChannelIcon(imgEl, channel){
+    const remote = channel && typeof channel.icon === 'string' ? channel.icon.trim() : '';
+    const localCandidates = buildLocalLogoCandidates(channel);
+    const candidates = [];
+    if (remote) {
+      candidates.push(remote);
+    }
+    localCandidates.forEach((cand) => candidates.push(cand));
+    let candidateIndex = 0;
+    const tried = new Set();
+    const applyNextCandidate = () => {
+      while (candidateIndex < candidates.length){
+        const candidate = candidates[candidateIndex++];
+        if (!candidate || tried.has(candidate)) continue;
+        tried.add(candidate);
+        let resolved = candidate;
+        if (!isAbsoluteAsset(candidate)) {
+          resolved = resolveAssetUrl(candidate) || candidate;
+        }
+        if (resolved && !tried.has(resolved)) {
+          tried.add(resolved);
+        }
+        imgEl.src = resolved;
+        return true;
+      }
+      imgEl.src = NO_LOGO_DATA_URL;
+      return false;
+    };
+    function handleError(){
+      const currentSrc = imgEl.getAttribute('src') || '';
+      if (currentSrc === NO_LOGO_DATA_URL) {
+        imgEl.removeEventListener('error', handleError);
+        return;
+      }
+      if (currentSrc) {
+        tried.add(currentSrc);
+      }
+      if (!applyNextCandidate()) {
+        imgEl.removeEventListener('error', handleError);
+      }
+    }
+    imgEl.addEventListener('error', handleError);
+    applyNextCandidate();
   }
 
   // Parametri (da calcoli precedenti)
@@ -100,9 +334,26 @@
       label.setAttribute('data-channel-id', ch.id);
       label.style.height = rowHeight + 'px';
 
+      const rankVal = (ch && typeof ch.rank !== 'undefined') ? ch.rank : null;
+      if (rankVal !== null) {
+        const rankBadge = document.createElement('span');
+        rankBadge.className = 'label-rank';
+        rankBadge.textContent = String(rankVal);
+        label.appendChild(rankBadge);
+      }
+
+      const iconEl = document.createElement('img');
+      iconEl.className = 'label-icon';
+      iconEl.alt = getChannelName(ch) || ch.id || '';
+      iconEl.loading = 'lazy';
+      iconEl.decoding = 'async';
+      setChannelIcon(iconEl, ch);
+      label.appendChild(iconEl);
+
       const text = document.createElement('span');
       text.className = 'label-text';
-      text.textContent = (ch && ch.name) ? ch.name : ch.id;
+      const displayName = getChannelName(ch);
+      text.textContent = displayName || ch.id;
 
       label.appendChild(text);
       frag.appendChild(label);
@@ -119,7 +370,7 @@
       window.state.pxPerMinute = pxPerMin;
     }
     const h = channels.length * rowHeight;
-    virtual.style.width = (w + sidebarWidth) + 'px';
+    virtual.style.width = w + 'px';
     virtual.style.height = h + 'px';
     if (sidebar) {
       if (sidebarWidth > 0) {
@@ -158,7 +409,7 @@
   // calcola la visibilità con buffer (orizzontale in minuti, verticale per righe)
   function computeVisibleItems(viewport, timelineOffset){
     const effectiveWidthPx = Math.max(0, (viewport.width || 0) - sidebarWidth);
-    const effectiveScrollPx = Math.max(0, (viewport.x || 0) - sidebarWidth);
+    const effectiveScrollPx = Math.max(0, viewport.x || 0);
     const viewStartMs = minStart + (effectiveScrollPx / pxPerMin) * 60000;
     const viewEndMs = minStart + ((effectiveScrollPx + effectiveWidthPx) / pxPerMin) * 60000;
 // applica i buffer dalla config client (ore -> minuti)
@@ -283,7 +534,10 @@
   function initialViewportForNow(containerW, containerH){
     const now = Date.now();
     const centerX = ((now - minStart)/60000) * pxPerMin;
-    const x = Math.max(0, Math.round(centerX - containerW/2));
+    const effectiveWidth = Math.max(0, containerW - sidebarWidth);
+    const maxScroll = Math.max(0, totalWidth - effectiveWidth);
+    const desired = Math.round(centerX - effectiveWidth / 2);
+    const x = Math.max(0, Math.min(desired, maxScroll));
     const y = 0; // top channels
     return {x,y,width:containerW,height:containerH};
   }
@@ -311,7 +565,7 @@
     render(res.items);
     if (typeof window !== 'undefined') {
       const effectiveWidthPx = Math.max(0, viewport.width - sidebarWidth);
-      const effectiveScrollPx = Math.max(0, viewport.x - sidebarWidth);
+      const effectiveScrollPx = Math.max(0, viewport.x);
       const viewportStartMs = minStart + (effectiveScrollPx / pxPerMin) * 60000;
       window.state = Object.assign(window.state || {}, {
         pxPerMinute: pxPerMin,

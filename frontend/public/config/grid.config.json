@@ -1,5 +1,5 @@
 {
-  "dataPath": "data2/epg_merged.json",
+  "dataPath": "data/epg_merged.json",
   "pxPerMinBase": 2,
   "initialZoom": 1.0,
   "rowHeight": 60,

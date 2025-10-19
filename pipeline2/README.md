@@ -4,12 +4,13 @@ Questo script scarica e fonde 3 feed XMLTV (.gz), esegue prune, dedup canali e p
 
 Output nella cartella pipeline2:
 - pipeline2.py
-- epg_merged2.json
-- epg_merged2.xml.gz
-- epg_merged2.xml (XMLTV compatibile)
-- epg_merged_index2.json
-- merged_order2.json (opzionale)
-- report_merge2.json
+- epg_merged_raw.json
+- epg_merged.json
+- epg_merged_index.json
+- epg_merged.xml (XMLTV compatibile)
+- epg_merged.xml.gz
+- report_merge.json
+- pipeline2.log (sovrascritto a ogni esecuzione)
 
 Installazione (Windows PowerShell):
 
@@ -17,6 +18,8 @@ Installazione (Windows PowerShell):
 python -m venv .venv; .\.venv\Scripts\Activate.ps1; pip install -r requirements.txt
 
 Esecuzione:
+cd C:\epg\chatgpt\epg\v8\pipeline2
+\.venv\Scripts\Activate.ps1
 python pipeline2.py
 
 Note:

@@ -10,17 +10,19 @@ Questo file riassume i comandi terminale più importanti per lavorare con il pro
 ## Avviare il server statico di sviluppo
 Serve a esporre la cartella del progetto via HTTP per il client (browser).
 
-- Se esiste `server.js` (server Node incluso nel progetto):
+- Server Node incluso nel progetto:
 
 ```powershell
-node .\server.js
-# oppure specificare la porta (se server.js la supporta tramite env)
-$env:PORT=8080; node .\server.js
+cd .\frontend
+node ..\server.js
+# opzionale: impostare la porta (se supportata)
+$env:PORT=8080; node ..\server.js
 ```
 
-- Se non c'è `server.js`, si può usare un semplice server statico con `npx`:
+- In alternativa, un server statico via `npx` (deve comunque puntare a `frontend`):
 
 ```powershell
+cd .\frontend
 npx http-server -p 8080 .
 # oppure
 npx serve -s -l 8080 .
@@ -51,19 +53,27 @@ notepad compute_output.txt
 
 
 ## Eseguire la pipeline (generare i file EPG)
-Se vuoi eseguire l'intero pipeline dalla root del repository (genera epg_merged.json, epg_index.json, ecc.), esegui questo comando PowerShell dalla root del progetto:
+La pipeline attuale vive in `pipeline2/` e produce `epg_merged.json`, `epg_merged_index.json`, `epg_merged_raw.json`, `epg_merged.xml` e `report_merge.json` dentro `frontend/public/data`.
+
+Passi consigliati:
 
 ```powershell
-python .\pipeline\epg_full_pipeline.py --config .\pipeline\epg_config.jsonc
+cd .\pipeline2
+.\.venv\Scripts\Activate.ps1
+python pipeline2.py
 ```
 
-Per salvare il log dell'esecuzione su file (stdout+stderr):
+In alternativa puoi usare il Python della virtualenv senza attivarla:
 
 ```powershell
-python .\pipeline\epg_full_pipeline.py --config .\pipeline\epg_config.jsonc 2>&1 | Tee-Object pipeline_run.log
+.\pipeline2\.venv\Scripts\python.exe .\pipeline2\pipeline2.py
 ```
 
-Nota: il pipeline legge di default `pipeline/epg_config.jsonc` come configurazione.
+Per salvare il log su file:
+
+```powershell
+python pipeline2.py 2>&1 | Tee-Object pipeline2_run.log
+```
 
 
 ## Controllo file di configurazione

@@ -30,6 +30,7 @@ html, body {
   justify-content: flex-start;
   height: var(--card-height, 58px);
   padding: 0 var(--grid-channel-label-padding-left);
+  column-gap: var(--grid-channel-label-gap);
   font-size: var(--font-size-grid-channel-label);
   font-family: var(--font-family-grid);
   background: var(--channel-label-bg);
@@ -38,6 +39,26 @@ html, body {
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
+}
+
+.channel-label .label-rank {
+  flex: 0 0 auto;
+  min-width: 2.5ch;
+  margin-right: 0.5rem;
+  text-align: right;
+  font-weight: 600;
+  color: var(--accent-color-alt, var(--accent-color));
+}
+
+.channel-label .label-icon {
+  flex: 0 0 auto;
+  width: auto;
+  max-width: var(--grid-channel-label-icon-max-width);
+  height: 100%;
+  padding: 1px;
+  box-sizing: border-box;
+  object-fit: contain;
+  object-position: center;
 }
 
 .channel-label .label-text {

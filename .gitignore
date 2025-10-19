@@ -31,3 +31,8 @@ frontend/public/data/*
 # Pipeline temp files
 pipeline/tmp_*
 !.gitignore
+
+# Ignore local helper folders
+pipeline3/
+scripts_utils/
+zzz/

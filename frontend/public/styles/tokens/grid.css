@@ -2,6 +2,8 @@
   /* Grid sizing */
   --grid-row-height: 48px;
   --grid-channel-label-padding-left: 8px;
+  --grid-channel-label-gap: 6px;
+  --grid-channel-label-icon-max-width: 80px;
   --grid-px-per-minute-base: 2;
 
   /* Card appearance */
@@ -15,4 +17,9 @@
 
   /* Layering */
   --grid-zindex-channel-label: 5;
+  --grid-nowline-width: 2px;
+  --grid-nowline-color: #facc15;
+  --grid-nowline-opacity: 0.9;
+  --grid-nowline-glow: 0 0 8px rgba(250, 204, 21, 0.45);
+  --grid-nowline-zindex: 40;
 }

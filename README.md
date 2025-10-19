@@ -66,14 +66,15 @@ c:\epg\chatgpt\epg\v8\
 - `window.state` è la single source of truth condivisa dai moduli (px/min, dataset start, viewport corrente).
 
 ## Pipeline dati
-`pipeline/epg_full_pipeline.py` scarica/merge i flussi XMLTV e produce:
+`pipeline2/pipeline2.py` scarica/merge i flussi XMLTV e produce:
 - `data/epg_merged.json` (schema XML nativo: `start`, `stop`, `title`, `desc`, `start_epoch`, ecc.).
-- file di supporto (`epg_index.json`, `merged_order.json`, …) già allineati con la nuova nomenclatura.
+- `data/epg_merged_index.json` (indice temporale per virtualizzazione griglia).
+- Altri artefatti (`epg_merged_raw.json`, `epg_merged.xml`, `report_merge.json`, `merged_order.json`).
 
 ## Avvio rapido
 ```powershell
 cd c:\epg\chatgpt\epg\v8\frontend
-node ../server.js
+node ..\server.js
 ```
 Apri [http://localhost:8080/](http://localhost:8080/) per testare.
 

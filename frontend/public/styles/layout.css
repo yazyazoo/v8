@@ -3,7 +3,7 @@
 #epg-virtual {
   position: relative;
   z-index: 0;
-  flex: 0 0 auto;
+  flex: 1 0 auto;
 }
 
 #timeline-strip {

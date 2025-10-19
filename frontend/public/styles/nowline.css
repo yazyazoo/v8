@@ -1,0 +1,14 @@
+#epg-nowline {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: var(--grid-nowline-width);
+  background: var(--grid-nowline-color);
+  opacity: var(--grid-nowline-opacity);
+  box-shadow: var(--grid-nowline-glow);
+  pointer-events: none;
+  z-index: var(--grid-nowline-zindex);
+  transform: translate3d(0, 0, 0);
+}
+
